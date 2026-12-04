@@ -1621,7 +1621,7 @@
     },
     "price": {
       "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price",
-      "note": "Ramp AI Token Price Tracker, 100만 토큰당 실제 지출액. 지정 원본 Historical data 전체 표는 접근 제한으로 미확보. 공개 요약표에서 확인된 6개 주차만 표시; 중간 주차의 점선은 관측점 연결이며 추정값 아님. 전체 자료 확보 시 교체.",
+      "note": "Ramp AI Token Price Tracker, 100만 토큰당 실제 지출액. 기존 공개 요약표 6개 관측점 및 사용자 제공 원본 Historical data 2026-11-19~27 일별 9개 관측점. 전체 이력 미확보; 관측일 그대로 유지, 미확보 값 추정 없음.",
       "series": [
         "OpenAI + Anthropic (blended)",
         "OpenAI",
@@ -1681,6 +1681,87 @@
             0.5
           ],
           "source": "https://ramp.com/data/ai-index?detail=maker&metric=token-volume&mode=volume"
+        },
+        {
+          "date": "2026-11-19",
+          "values": [
+            0.4572,
+            0.3917,
+            0.4986
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-20",
+          "values": [
+            0.4514,
+            0.3829,
+            0.4958
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-21",
+          "values": [
+            0.4429,
+            0.3632,
+            0.4949
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-22",
+          "values": [
+            0.4328,
+            0.3397,
+            0.494
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-23",
+          "values": [
+            0.4289,
+            0.3295,
+            0.4942
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-24",
+          "values": [
+            0.4251,
+            0.3218,
+            0.4929
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-25",
+          "values": [
+            0.4221,
+            0.3185,
+            0.4908
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-26",
+          "values": [
+            0.4184,
+            0.3183,
+            0.4856
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-11-27",
+          "values": [
+            0.4174,
+            0.3226,
+            0.4819
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         }
       ]
     }
