@@ -1371,9 +1371,9 @@
     }
   ],
   "release": {
-    "version": "BETA 1.4",
-    "date": "2026-12-04",
-    "note": "Taiwan MOPS quarterly collection: 5 issuers with successful fetch; inspect coverage."
+    "version": "BETA 1.5",
+    "date": "2026-12-09",
+    "note": "OpenDART quarterly API update; see coverage report."
   },
   "creditComparison": {
     "as_of": "2026-11-23",
@@ -1767,7 +1767,7 @@
     }
   },
   "memoryCycle": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-09",
     "windowQuarters": 28,
     "method": "연결 재무제표. 재고·매출 증가율은 전년 동일 회계분기 대비, DIO=분기말 재고÷단일 분기 매출원가×실제 분기 일수. 분기 일수는 이전 종료일과 차이로 계산(기존 Micron·SK 자료는 원래 값 유지). 지도는 각 회계분기 종료일을 가장 가까운 달력 분기 말일에 대응시키며 발표일 기준 백테스트가 아님. 재고 갭=재고 YoY−매출 YoY, 갭 변화=이번 갭−직전 분기 갭(%p). 미확보 관측은 표시하지 않고 이전 값 이월 금지. 기업 전체 재고/매출이며 AI 전용 물량 지표가 아님.",
     "companies": [
@@ -3412,9 +3412,9 @@
             "date": "2026-06-30",
             "fiscalYear": 2026,
             "quarter": 2,
-            "inventory": 17985706,
-            "revenue": 79318746,
-            "cogs": 13327390,
+            "inventory": 17985706.0,
+            "revenue": 79318746.0,
+            "cogs": 13327390.0,
             "days": 91,
             "dio": 122.80718475260346,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -3423,11 +3423,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 17985706,
-              "quarterRevenue": 79318746,
-              "quarterCogs": 13327390,
-              "ytdRevenue": 131895033,
-              "ytdCogs": 24224263,
+              "inventory": 17985706.0,
+              "quarterRevenue": 79318746.0,
+              "quarterCogs": 13327390.0,
+              "ytdRevenue": 131895033.0,
+              "ytdCogs": 24224263.0,
               "receipt": "20260814003509"
             },
             "previousValues": {
@@ -3444,9 +3444,9 @@
             "date": "2026-09-30",
             "fiscalYear": 2026,
             "quarter": 3,
-            "inventory": 19355772,
-            "revenue": 104615483,
-            "cogs": 14962547,
+            "inventory": 19355772.0,
+            "revenue": 104615483.0,
+            "cogs": 14962547.0,
             "days": 92,
             "dio": 119.01256009421391,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -3455,11 +3455,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 19355772,
-              "quarterRevenue": 104615483,
-              "quarterCogs": 14962547,
-              "ytdRevenue": 236510516,
-              "ytdCogs": 39186810,
+              "inventory": 19355772.0,
+              "quarterRevenue": 104615483.0,
+              "quarterCogs": 14962547.0,
+              "ytdRevenue": 236510516.0,
+              "ytdCogs": 39186810.0,
               "receipt": "20261116001715"
             },
             "previousValues": {
@@ -17832,7 +17832,7 @@
     },
     "koreaApiCollection": {
       "status": "success",
-      "lastRunDate": "2026-12-02",
+      "lastRunDate": "2026-12-09",
       "source": "OpenDART consolidated JSON"
     },
     "japanApiCollection": {
@@ -17851,7 +17851,7 @@
       "note": "EDINET secret 등록 화면 사용자 확인. 2026-11-26 workflow push trigger 등록; 실제 API 결과 미확인. 무라타 공식 분기 공시 4개 별도 반영."
     },
     "koreaApiReport": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-09",
       "companies": [
         {
           "id": "sk",
