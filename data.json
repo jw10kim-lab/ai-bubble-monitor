@@ -1546,9 +1546,9 @@
     }
   ],
   "release": {
-    "version": "BETA 1.4",
+    "version": "BETA 1.3",
     "date": "2026-12-11",
-    "note": "Taiwan MOPS quarterly collection: 5 issuers with successful fetch; inspect coverage."
+    "note": "SEC Company Facts JSON 갱신 · 확인된 분기만 반영"
   },
   "creditComparison": {
     "as_of": "2026-11-23",
@@ -4655,14 +4655,24 @@
             "revenue": 54937,
             "cogs": 43378,
             "days": 91,
-            "dio": 61.76873069297801,
-            "sourceType": "기업 공식 IR / SEC 8-K 실적 공시 (연결 US GAAP, 잠정)",
+            "periodStart": "2026-08-01",
+            "sourceType": "SEC Company Facts JSON / consolidated US GAAP",
             "sourceUrls": [
-              "https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000050/exhibit991earnings8kq3fy27.htm"
+              "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/0001571996-26-000054-index.htm"
             ],
-            "derivation": "reported single quarter",
+            "sourceTags": {
+              "inventory": "InventoryNet",
+              "revenue": "Revenues",
+              "cogs": "CostOfRevenue"
+            },
+            "derivation": {
+              "revenue": "reported-quarter",
+              "cogs": "reported-quarter"
+            },
+            "filed": "2026-12-08",
             "inventoryYoy": 323.71564253849476,
-            "revenueYoy": 103.43269764858358
+            "revenueYoy": 103.43269764858358,
+            "dio": 61.76873069297801
           }
         ],
         "sources": [
@@ -14119,14 +14129,25 @@
             "revenue": 10409,
             "cogs": 5158,
             "days": 91,
+            "periodStart": "2026-07-27",
+            "sourceType": "SEC Company Facts JSON / consolidated US GAAP",
+            "sourceUrls": [
+              "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/0001628280-26-078645-index.htm",
+              "https://www.sec.gov/Archives/edgar/data/6951/000162828026058235/0001628280-26-058235-index.htm"
+            ],
+            "sourceTags": {
+              "inventory": "InventoryNet",
+              "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "cogs": "CostOfGoodsAndServicesSold"
+            },
+            "derivation": {
+              "revenue": "same-tag-YTD-difference",
+              "cogs": "same-tag-YTD-difference"
+            },
+            "filed": "2026-12-11",
             "inventoryYoy": 16.466610312764153,
             "revenueYoy": 53.07352941176471,
-            "dio": 121.53916246607213,
-            "sourceType": "공시 기반 2차 집계",
-            "sourceUrls": [
-              "https://stockanalysis.com/stocks/amat/financials/balance-sheet/?p=quarterly",
-              "https://stockanalysis.com/stocks/amat/financials/income-statement/?p=quarterly"
-            ]
+            "dio": 121.53916246607213
           }
         ],
         "sources": [
@@ -17757,7 +17778,7 @@
       "lastRunDate": "2026-11-25"
     },
     "secApiReport": {
-      "as_of": "2026-11-25",
+      "as_of": "2026-12-11",
       "companies": [
         {
           "id": "mu",
@@ -17769,27 +17790,10 @@
         },
         {
           "id": "dell",
-          "completeApiQuarters": 28,
+          "completeApiQuarters": 29,
           "first": "2019-05-03",
-          "last": "2026-07-31",
-          "revisions": [
-            "2021-10-29",
-            "2022-07-29",
-            "2022-10-28",
-            "2023-02-03",
-            "2023-11-03",
-            "2024-02-02",
-            "2024-05-03",
-            "2024-08-02",
-            "2024-11-01",
-            "2025-01-31",
-            "2025-05-02",
-            "2025-08-01",
-            "2025-10-31",
-            "2026-01-30",
-            "2026-05-01",
-            "2026-07-31"
-          ],
+          "last": "2026-10-30",
+          "revisions": [],
           "issues": []
         },
         {
@@ -17835,36 +17839,14 @@
           "completeApiQuarters": 31,
           "first": "2019-03-31",
           "last": "2026-09-30",
-          "revisions": [
-            "2021-09-30",
-            "2021-12-31",
-            "2022-03-31",
-            "2022-06-30",
-            "2022-09-30",
-            "2022-12-31",
-            "2023-03-31",
-            "2023-06-30",
-            "2023-09-30",
-            "2023-12-31",
-            "2024-03-31",
-            "2024-06-30",
-            "2024-09-30",
-            "2024-12-31",
-            "2025-03-31",
-            "2025-06-30",
-            "2025-09-30",
-            "2025-12-31",
-            "2026-03-31",
-            "2026-06-30",
-            "2026-09-30"
-          ],
+          "revisions": [],
           "issues": []
         },
         {
           "id": "amat",
-          "completeApiQuarters": 31,
+          "completeApiQuarters": 32,
           "first": "2019-01-27",
-          "last": "2026-07-26",
+          "last": "2026-10-25",
           "revisions": [],
           "issues": []
         },
@@ -17873,35 +17855,7 @@
           "completeApiQuarters": 31,
           "first": "2019-03-31",
           "last": "2026-09-27",
-          "revisions": [
-            "2019-06-30",
-            "2019-09-29",
-            "2019-12-29",
-            "2020-03-29",
-            "2020-06-28",
-            "2020-09-27",
-            "2020-12-27",
-            "2021-03-28",
-            "2021-06-27",
-            "2021-09-26",
-            "2021-12-26",
-            "2022-03-27",
-            "2022-06-26",
-            "2022-09-25",
-            "2022-12-25",
-            "2023-03-26",
-            "2023-06-25",
-            "2023-09-24",
-            "2023-12-24",
-            "2024-03-31",
-            "2024-06-30",
-            "2024-09-29",
-            "2024-12-29",
-            "2025-03-30",
-            "2025-06-29",
-            "2025-12-28",
-            "2026-03-29"
-          ],
+          "revisions": [],
           "issues": []
         },
         {
@@ -17909,28 +17863,7 @@
           "completeApiQuarters": 31,
           "first": "2019-03-31",
           "last": "2026-09-30",
-          "revisions": [
-            "2021-09-30",
-            "2021-12-31",
-            "2022-03-31",
-            "2022-06-30",
-            "2022-09-30",
-            "2022-12-31",
-            "2023-03-31",
-            "2023-06-30",
-            "2023-09-30",
-            "2023-12-31",
-            "2024-03-31",
-            "2024-06-30",
-            "2024-09-30",
-            "2024-12-31",
-            "2025-03-31",
-            "2025-06-30",
-            "2025-09-30",
-            "2025-12-31",
-            "2026-03-31",
-            "2026-06-30"
-          ],
+          "revisions": [],
           "issues": []
         },
         {
