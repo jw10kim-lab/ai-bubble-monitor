@@ -146,6 +146,38 @@ button,select{background:#fff;color:var(--text);border:1px solid #DDD4E8;border-
 @media(max-width:359px){main{padding:0 10px 22px}header .nav{padding:10px 12px 0}.brand{font-size:20px}.hero{padding:18px 14px}.hero h1{font-size:29px}.overview .value{font-size:25px}.overview .panel,.overview .panel:first-child,.overview .panel:nth-child(odd),.overview .panel:nth-child(n+3){padding:10px}.memory-kpis{grid-template-columns:1fr}.memory-kpis .panel{display:flex;align-items:center;justify-content:space-between;gap:8px}.memory-kpis .value{font-size:21px}.memory-kpis .meta{font-size:12px}.filters{gap:6px}.filters button{font-size:12px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){body{background-attachment:scroll}*{scroll-behavior:auto!important}}
 
+
+#ramptokenomics{scroll-margin-top:128px}
+#ramptokenomics .ramp-summary,#ramptokenomics .ramp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#ramptokenomics .ramp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ramptokenomics .ramp-summary .panel:first-child{background:#ecfdf5}
+#ramptokenomics .ramp-summary .panel:last-child{background:#f5f3ff}
+#ramptokenomics .ramp-block{margin-top:14px}
+#ramptokenomics .ramp-heading,#ramptokenomics .ramp-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+#ramptokenomics .ramp-heading{justify-content:space-between}
+#ramptokenomics .ramp-heading .filters{margin:0}
+#ramptokenomics .ramp-stats .panel{padding:12px 16px;background:#fcfaff}
+#ramptokenomics .ramp-stats .value{font-size:clamp(21px,2.3vw,31px)}
+#ramptokenomics .ramp-plot{overflow-x:auto;max-width:100%;margin:10px 0}
+#ramptokenomics .ramp-plot svg{display:block;width:100%;min-width:650px;height:auto;background:white;border-radius:14px;cursor:crosshair}
+#ramptokenomics .ramp-legend{font-weight:650;font-size:15px;font-variant-numeric:tabular-nums}
+#ramptokenomics .ramp-range{width:100%;margin:6px 0;height:24px}
+#ramptokenomics .ramp-details{margin:10px 0;color:var(--text);font-size:14px}
+#ramptokenomics .ramp-details summary{cursor:pointer;font-weight:650;padding:8px 0}
+#ramptokenomics .ramp-scroll{max-height:320px;overflow:auto}
+#ramptokenomics table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ramptokenomics th,#ramptokenomics td{padding:8px 12px;text-align:right;border-bottom:1px solid #ece8f0}
+#ramptokenomics th:first-child{text-align:left}
+#ramptokenomics thead th{position:sticky;top:0;background:#f5f3ff}
+@media(max-width:640px){
+#ramptokenomics .ramp-stats{grid-template-columns:1fr;gap:6px}
+#ramptokenomics .ramp-stats .panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;padding:9px 12px}
+#ramptokenomics .ramp-stats .meta:last-child{flex-basis:100%;font-size:12px}
+#ramptokenomics .ramp-summary{gap:8px}
+#ramptokenomics .ramp-summary .panel{padding:12px}
+#ramptokenomics .ramp-summary .value{font-size:25px}
+#ramptokenomics .ramp-legend{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:5px}
+}
 </style></head><body><a class="skip" href="#main">본문 바로가기</a><header><div class="nav"><a class="brand" href="#main">AI Bubble Monitor<small>Independent research dashboard</small></a><nav class="navlinks" aria-label="주요 섹션"><a href="#metrics">시장 지표</a><a href="#supply">공급망 재고</a><a href="#news">주간 브리핑</a><a href="#investor">월가/연준 발언</a><a href="#method">데이터 가이드</a></nav></div></header><main id="main">
 <div class="hero"><div><div class="eyebrow">Independent market research / AI infrastructure</div><h1>AI 투자 사이클,<br>어디에 와 있는가</h1><p class="muted">AI 인프라의 실수요와 자금조달, 공급망 재고 흐름을 통해 투자 사이클의 변화와 위험을 추적합니다.</p></div><aside class="hero-aside"><div class="eyebrow">Latest research / 주간 인사이트</div><a id="hero-insight" href="#investor">이번 주 투자 환경 살펴보기 →</a><div class="stamp"><span>시장 데이터 편집 기준일</span><b id="asof">—</b><span id="supply-asof">공급망 데이터 기준일 —</span><span id="loadstate" role="status">데이터 불러오는 중</span></div></aside></div>
 <aside id="top-policy-update" class="top-policy-update" aria-label="최신 주간 업데이트" hidden></aside><div class="overview" aria-label="핵심 관측 지표"><div class="panel"><div class="meta">시장 지표 확보</div><div class="value" id="coverage">—</div><div class="meta">관측치가 있는 지표 / 전체 지표</div></div><div class="panel"><div class="meta">공급망 최신 분기</div><div class="value" id="inventory-coverage">—</div><div class="meta" id="inventory-period">재고 사이클 좌표 확보 기업</div></div><div class="panel"><div class="meta">SOFR − IORB</div><div class="value" id="spread">—</div><div class="meta">달러 담보 조달 압력</div></div><div class="panel"><div class="meta">VIX</div><div class="value" id="vix">—</div><div class="meta">주식시장 변동성</div></div></div>
@@ -187,7 +219,167 @@ let data={metrics:[],news:[]},filter='전체';const el=(tag,cls,txt)=>{let e=doc
  for(const [date,v] of obs){const e=node('circle',{cx:X(Date.parse(date)),cy:Y(v),r:3.8,fill:s.color});const tt=document.createElementNS(svg.namespaceURI,'title');tt.textContent=m.name+' · '+date+' · '+v+' bp';e.append(tt)}}
  p.append(svg);add(p,'p','meta','파란색 Oracle · 주황색 CoreWeave. 굵은 반투명 연결 곡선은 모든 실측점을 정확히 통과합니다. 거래가 없는 날짜에는 별도 관측값을 추가하지 않으며, 곡선의 중간 구간은 시각적 연결입니다.');for(const {s,m} of all)link(p,m.name+' 공개 거래 출처',s.source);
 }
-function renderRamp(){let root=document.getElementById('ramptokenomics');root.replaceChildren();if(filter!=='전체'&&filter!=='AI 실수요')return;let cfg=data.rampTokenomics;if(!cfg)return;let [start,end]=window3(6),weeks=[];let first=new Date(start);first.setUTCDate(first.getUTCDate()+(7-first.getUTCDay())%7);for(let t=first.getTime();t<=end;t+=604800000)weeks.push(iso(t));let top=add(root,'div','sectionhead');let head=add(top,'div','');add(head,'div','eyebrow','RAMP AI INDEX / TOKENOMICS');add(head,'h2','','AI 실수요 · 6개월 주간 추세');add(head,'p','muted',iso(start)+' ~ '+iso(end)+' · 일요일 주차 종료일 기준 · 최근 확인 '+cfg.latestWeek);let summary=add(root,'div','panel');add(summary,'h3','','최근 4주 변화 (Ramp 전체 표본)');let sv=add(summary,'div','filters');for(let [label,v] of [['토큰 사용량',cfg.volume.momVolumePct],['토큰 지출액',cfg.volume.momSpendPct]]){let b=add(sv,'div','panel');add(b,'div','meta',label);add(b,'div','value',(v>=0?'+':'')+v.toFixed(1)+'%')}add(summary,'p','meta','최근 공개 4주 비교. 사용량과 지출액의 증가율 차이는 단가·모델 믹스 변화의 단서.');let palette=['#996536','#357c66','#367a9c','#7c64a8','#897126','#4b6f92','#a8527d','#68783c'];let p=add(root,'article','panel');p.style.marginTop='12px';add(p,'h3','','Top AI Providers · Token volume (indexed)');let labels=cfg.volume.makerSeries,rows=(cfg.volume.makerWeeks||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));let volumeWeeks=[];if(rows.length){let last=Date.parse(rows.at(-1).date);for(let j=25;j>=0;j--)volumeWeeks.push(iso(last-j*604800000))}let selected=rows.filter(r=>volumeWeeks.includes(r.date));let q=add(p,'div','meta','최근 공개 26주 · '+(volumeWeeks[0]||'—')+' ~ '+(volumeWeeks.at(-1)||'—')+' · 확인된 주차 '+selected.length+' / '+volumeWeeks.length+' · 상대 사용량 지수');q.style.marginBottom='8px';let map=new Map(selected.map(r=>[r.date,r.values]));let totals=selected.map(r=>r.values.reduce((s,v)=>s+(Number.isFinite(v)?v:0),0));let vmax=Math.max(100,Math.ceil(Math.max(...totals,0)/50)*50);draw(p,labels,palette,vmax,'indexed',map,false,volumeWeeks);add(p,'p','meta',cfg.volume.note);link(p,'Ramp 원본 · 공급자별 Token volume',cfg.volume.makerSource||cfg.volume.source);let pp=add(root,'article','panel');pp.style.marginTop='12px';add(pp,'h3','','AI Token Price Tracker · $ / 100만 토큰');let pr=cfg.price.weeks.filter(r=>weeks.includes(r.date)),pm=new Map(pr.map(r=>[r.date,r.values])),last=pr.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);if(last){let stats=add(pp,'div','filters');for(let i=0;i<cfg.price.series.length;i++){let b=add(stats,'div','panel');add(b,'div','meta',cfg.price.series[i]);add(b,'div','value','$'+last.values[i].toFixed(2));add(b,'div','meta',last.date)}}let mx=Math.max(0.25,Math.ceil(Math.max(...pr.flatMap(r=>r.values.filter(Number.isFinite)),0)*4)/4);add(pp,'p','meta','확인된 주차 '+pr.length+' / '+weeks.length+' · 막대: 혼합 단가 / 선: 혼합·OpenAI·Anthropic');draw(pp,cfg.price.series,['#7c64a8','#367a9c','#996536'],mx,'USD',pm,true);add(pp,'p','meta',cfg.price.note);link(pp,'Ramp 원본 · Token prices / Historical data',cfg.price.source);function draw(panel,names,colors,max,unit,values,price,chartWeeks=weeks){let leg=add(panel,'div','filters');names.forEach((n,i)=>{let t=add(leg,'span','',n);t.style.color=colors[i%colors.length]});let wrap=add(panel,'div','');wrap.style.cssText='overflow-x:auto;max-width:100%;margin-top:8px';let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 960 290');svg.setAttribute('preserveAspectRatio','xMinYMin meet');svg.setAttribute('role','img');svg.setAttribute('aria-label',price?'Ramp 주간 토큰 가격':'Ramp 주간 토큰 사용량 지수');svg.style.cssText='display:block;width:100%;min-width:650px;height:auto;background:#ffffff;border-radius:14px';wrap.append(svg);function node(tag,attrs,txt){let e=document.createElementNS(svg.namespaceURI,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e}let l=52,r=946,b=238,t=18,step=(r-l)/Math.max(1,chartWeeks.length),X=i=>l+step*(i+.5),Y=v=>b-(b-t)*v/max;for(let i=0;i<=4;i++){let v=max*i/4,y=Y(v);node('line',{x1:l,x2:r,y1:y,y2:y,stroke:'#ece8f0'});node('text',{x:l-7,y:y+4,fill:'#6b657b','text-anchor':'end','font-size':11},price?'$'+v.toFixed(2):Number(v.toFixed(1)).toString())}node('line',{x1:l,x2:l,y1:t,y2:b,stroke:'#8e8a9e'});for(let i=0;i<chartWeeks.length;i++){let date=chartWeeks[i],v=values.get(date);if(i%2===0||i===chartWeeks.length-1)node('text',{x:X(i),y:257,fill:'#6b657b','text-anchor':'middle','font-size':10},date.slice(5));if(!v)continue;let cumulative=0;let segments=price?v.slice(0,1):v;segments.forEach((z,j)=>{if(!Number.isFinite(z)||z<0)return;let rect=node('rect',{x:X(i)-step*.32,y:Y(cumulative+z),width:step*.64,height:Math.max(0,Y(cumulative)-Y(cumulative+z)),fill:colors[j%colors.length],opacity:price?.48:1});let title=document.createElementNS(svg.namespaceURI,'title');title.textContent=date+' · '+names[j]+' '+(price?'$':'')+z;rect.append(title);cumulative+=z})}if(price){for(let j=0;j<names.length;j++){let prev=null;for(let i=0;i<chartWeeks.length;i++){let z=values.get(chartWeeks[i])?.[j];if(!Number.isFinite(z))continue;if(prev){node('line',{x1:X(prev.i),y1:Y(prev.z),x2:X(i),y2:Y(z),stroke:colors[j],'stroke-width':2.2,'stroke-dasharray':i-prev.i>1?'5 5':'none'})}let c=node('circle',{cx:X(i),cy:Y(z),r:3.3,fill:colors[j]});let tt=document.createElementNS(svg.namespaceURI,'title');tt.textContent=chartWeeks[i]+' '+names[j]+' $'+z;c.append(tt);prev={i,z}}}}node('text',{x:l,y:278,fill:'#6b657b','font-size':10},'주차 종료일 (MM-DD) · 빈 구간 = 자료 미확보');}}const memoryState={frame:7,selected:'mu',sector:'전체',mode:'growth',playing:false,timer:null,trail:true};
+function renderRamp(){
+  const root=document.getElementById('ramptokenomics');
+  root.replaceChildren();
+  if(filter!=='전체'&&filter!=='AI 실수요')return;
+  const cfg=data.rampTokenomics;
+  if(!cfg)return;
+  const {volume,price}=cfg;
+  const ordered=rows=>(rows||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const rows=ordered(volume.makerWeeks).slice(-26), prices=ordered(price.weeks);
+  const signed=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(1)+'%':'—';
+  const volumePalette=['#a8527d','#367a9c','#357c66'],pricePalette=['#7c64a8','#367a9c','#a8527d'];
+  const head=add(add(root,'div','sectionhead'),'div','');
+  add(head,'div','eyebrow','RAMP AI INDEX / TOKENOMICS');
+  add(head,'h2','','AI 실수요 · 토큰 사용량과 단가');
+  const prior=iso(Date.parse(cfg.latestWeek)-28*86400000);
+  add(head,'p','muted',cfg.latestWeek+' 종료 주간 · '+prior+' 종료 주간 대비 · Ramp AI Token Spend Management 표본');
+  const summary=add(root,'div','ramp-summary');
+  for(const [label,v] of [['4주간 토큰 사용량 변화',volume.momVolumePct],['4주간 토큰 지출액 변화',volume.momSpendPct]]){
+    const box=add(summary,'div','panel');add(box,'div','meta',label);add(box,'div','value',signed(v))
+  }
+  function lookup(parent,title,items,names,dollars){
+    const details=add(parent,'details','ramp-details');
+    add(details,'summary','',title+' · '+items.length.toLocaleString()+'개 관측일');
+    details.ontoggle=()=>{
+      if(!details.open||details.querySelector('table'))return;
+      const scroll=add(details,'div','ramp-scroll');scroll.tabIndex=0;
+      const table=add(scroll,'table','');table.setAttribute('aria-label',title);
+      const tr=add(add(table,'thead',''),'tr','');
+      for(const label of ['종료일',...names])add(tr,'th','',label).scope='col';
+      const body=add(table,'tbody','');
+      for(const item of items.slice().reverse()){
+        const row=add(body,'tr','');add(row,'th','',item.date).scope='row';
+        for(const value of item.values)add(row,'td','',Number.isFinite(value)?(dollars?'$':'')+value.toFixed(4):'—')
+      }
+    }
+  }
+  if(rows.length){
+    const p=add(root,'article','panel ramp-block'),labels=volume.makerSeries;
+    add(p,'h3','','공급자별 토큰 사용량 지수');
+    const last=rows.at(-1),lastTime=Date.parse(last.date);
+    const dates=Array.from({length:26},(_,i)=>iso(lastTime-(25-i)*604800000));
+    const index=new Map(rows.map(r=>[r.date,r.values]));
+    add(p,'div','meta',dates[0]+' ~ '+last.date+' · '+dates.filter(d=>index.has(d)).length+' / 26주 · 단일 공급자 최고치 = 100');
+    const box=add(p,'div','ramp-stats');
+    labels.forEach((name,i)=>{
+      const item=add(box,'div','panel');
+      add(item,'div','meta',name).style.color=volumePalette[i];
+      add(item,'div','value',last.values[i]?.toFixed(2)??'—');
+      const share=volume.makerShares;
+      if(share?.date===last.date&&Number.isFinite(share.values[i]))add(item,'div','meta','사용량 비중 '+share.values[i].toFixed(1)+'%')
+    });
+    const sums=rows.map(r=>r.values.reduce((s,v)=>s+(Number.isFinite(v)?v:0),0));
+    draw(p,labels,volumePalette,Math.max(100,Math.ceil(Math.max(...sums)/50)*50),index,false,dates);
+    add(p,'p','meta',volume.note);
+    lookup(p,'공급자별 주간 지수',rows,labels,false);
+    link(p,'Ramp 원본 · Token volume',volume.makerSource||volume.source)
+  }
+  if(!prices.length)return;
+  const pp=add(root,'article','panel ramp-block');
+  const ph=add(pp,'div','ramp-heading');
+  add(ph,'h3','','토큰 단가 · 100만 토큰당 달러');
+  const controls=add(ph,'div','filters');
+  const last=prices.at(-1);
+  const names=['혼합 (OpenAI + Anthropic)','OpenAI','Anthropic'];
+  const stats=add(pp,'div','ramp-stats');
+  const comparison=price.latestSummary;
+  names.forEach((n,i)=>{
+    const b=add(stats,'div','panel');
+    add(b,'div','meta',n).style.color=pricePalette[i];
+    add(b,'div','value',Number.isFinite(last.values[i])?'$'+last.values[i].toFixed(4):'—');
+    const change=comparison?.date===last.date&&comparison?.priorDate===iso(Date.parse(last.date)-28*86400000)?comparison.changePct?.[i]:null;
+    add(b,'div','meta',last.date+(Number.isFinite(change)?' · 4주 '+signed(change):''))
+  });
+  const chart=add(pp,'div','');
+  const end=Date.parse(last.date),axisStart=new Date(end),day=axisStart.getUTCDate();
+  axisStart.setUTCDate(1);axisStart.setUTCMonth(axisStart.getUTCMonth()-6);
+  axisStart.setUTCDate(Math.min(day,new Date(Date.UTC(axisStart.getUTCFullYear(),axisStart.getUTCMonth()+1,0)).getUTCDate()));
+  const modes=['최근 6개월','전체 기간'];
+  const toggles=modes.map((label,i)=>{const b=add(controls,'button','',label);b.onclick=()=>renderPrice(i);return b});
+  function renderPrice(mode){
+    chart.replaceChildren();
+    toggles.forEach((b,i)=>{b.classList.toggle('active',mode===i);b.setAttribute('aria-pressed',String(mode===i))});
+    const selected=mode?prices:prices.filter(r=>r.date>=iso(axisStart));
+    const dates=[];
+    for(let t=Date.parse(selected[0].date);t<=end;t+=86400000)dates.push(iso(t));
+    add(chart,'p','meta',dates[0]+' ~ '+last.date+' · '+selected.length+'개 관측일 · 각 날짜까지의 7일 기준');
+    const mx=Math.max(.25,Math.ceil(Math.max(...selected.flatMap(r=>r.values.filter(Number.isFinite)),0)*4)/4);
+    draw(chart,names,pricePalette,mx,new Map(selected.map(r=>[r.date,r.values])),true,dates);
+  }
+  renderPrice(0);
+  add(pp,'p','meta',price.note);
+  lookup(pp,'전체 기간 단가',prices,names,true);
+  link(pp,'Ramp 원본 · Token prices',price.source);
+  function draw(panel,labels,colors,max,values,isPrice,dates){
+    const wrap=add(panel,'div','ramp-plot');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 960 270');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',isPrice?'Ramp 100만 토큰당 7일 이동 단가':'Ramp 공급자별 주간 토큰 사용량 지수');
+    wrap.append(svg);
+    function node(tag,attrs,txt){
+      const n=document.createElementNS(svg.namespaceURI,tag);
+      for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+      if(txt!==undefined)n.textContent=txt;
+      svg.append(n);
+      return n
+    }
+    const l=56,r=920,b=236,t=17,step=(r-l)/dates.length,X=i=>l+step*(i+.5),Y=v=>b-(b-t)*v/max;
+    for(let i=0;i<=4;i++){
+      const v=max*i/4,y=Y(v);
+      node('line',{x1:l,x2:r,y1:y,y2:y,stroke:'#ece8f0'});
+      node('text',{x:l-8,y:y+4,fill:'#6b657b','text-anchor':'end','font-size':13},isPrice?'$'+v.toFixed(2):String(v))
+    }
+    const ticks=Math.min(isPrice?8:12,dates.length-1);
+    for(let i=0;i<=ticks;i++){
+      const k=Math.round(i*(dates.length-1)/(ticks||1));
+      node('text',{x:X(k),y:258,fill:'#6b657b','text-anchor':'middle','font-size':13},dates.length>365?dates[k].slice(2,7).replace('-','.'):dates[k].slice(5))
+    }
+    dates.forEach((date,i)=>{
+      const row=values.get(date);
+      if(!row)return;
+      let total=0;
+      (isPrice?row.slice(0,1):row).forEach((v,j)=>{
+        if(!Number.isFinite(v)||v<0)return;
+        const width=step*(isPrice ? .86 : .68);
+        node('rect',{x:X(i)-width/2,y:Y(total+v),width,height:Y(total)-Y(total+v),fill:colors[j],opacity:isPrice ? .13 : .87,rx:isPrice?0:1});
+        total+=v
+      })
+    });
+    if(isPrice)labels.forEach((n,j)=>{
+      let path='',previous=false;
+      dates.forEach((date,i)=>{
+        const v=values.get(date)?.[j];
+        if(!Number.isFinite(v)){previous=false;return}
+        path+=(previous?'L':'M')+X(i)+' '+Y(v)+' ';
+        if(!previous||!Number.isFinite(values.get(dates[i+1])?.[j]))node('circle',{cx:X(i),cy:Y(v),r:2.8,fill:colors[j]});
+        previous=true
+      });
+      node('path',{d:path,stroke:colors[j],'stroke-width':2.3,'stroke-linejoin':'round',fill:'none'})
+    });
+    const line=node('line',{x1:0,x2:0,y1:t,y2:b,stroke:'#6b657b','stroke-dasharray':'3 4'});
+    const legend=add(panel,'div','ramp-legend');
+    const stamp=add(legend,'b','');
+    const fields=labels.map((name,j)=>{const s=add(legend,'span','');s.style.color=colors[j];return s});
+    const slider=add(panel,'input','ramp-range');slider.type='range';slider.min=0;slider.max=dates.length-1;
+    slider.setAttribute('aria-label',isPrice?'토큰 가격 관측일 선택':'토큰 사용량 주차 선택');
+    function focusDate(idx){
+      const i=Math.max(0,Math.min(idx,dates.length-1)),date=dates[i],row=values.get(date);
+      line.setAttribute('x1',X(i));line.setAttribute('x2',X(i));
+      slider.value=String(i);stamp.textContent=date;
+      fields.forEach((s,j)=>{const v=row?.[j];s.textContent=(isPrice&&j===0?'혼합':labels[j])+' '+(Number.isFinite(v)?(isPrice?'$':'')+v.toFixed(4):'—')});
+      slider.setAttribute('aria-valuetext',[date,...fields.map(s=>s.textContent)].join(' · '))
+    }
+    slider.oninput=()=>focusDate(+slider.value);
+    const point=e=>{const box=svg.getBoundingClientRect();focusDate(Math.floor(((e.clientX-box.left)*960/box.width-l)/step))};
+    svg.onpointermove=e=>{if(e.pointerType==='mouse')point(e)};
+    svg.onclick=point;
+    focusDate(dates.length-1)
+  }
+}
+const memoryState={frame:7,selected:'mu',sector:'전체',mode:'growth',playing:false,timer:null,trail:true};
 function stopMemory(){if(memoryState.timer!==null){clearInterval(memoryState.timer);memoryState.timer=null}memoryState.playing=false}
 function quarterEnd(k){const y=Math.floor(k/4),q=k%4+1;return Date.UTC(y,q*3,0)}
 function quarterKey(date){const t=Date.parse(date+'T00:00:00Z'),y=new Date(t).getUTCFullYear();let best=y*4,bestDist=Infinity;for(let k=(y-1)*4;k<=(y+1)*4+3;k++){let dis=Math.abs(t-quarterEnd(k));if(dis<bestDist){best=k;bestDist=dis}}return best}
@@ -256,7 +448,7 @@ function renderMemory(){
  play.onclick=()=>{if(state.playing){stopMemory();drawFrame();return}stopMemory();state.frame=0;state.playing=true;drawFrame();state.timer=setInterval(()=>{if(state.frame>=7){stopMemory();drawFrame();return}state.frame++;drawFrame()},1100)};
  drawFrame();
 }
-function render(){stopMemory();let metrics=data.metrics;let [start,end]=window3();document.getElementById('chartperiod').textContent='유동성 3개월 · Ramp 6개월 · B200 30일 · CDS 40일';document.getElementById('asof').textContent=data.as_of||'—';document.getElementById('coverage').textContent=metrics.filter(m=>valid(m).length).length+' / '+metrics.length;const cs=data.memoryCycle?.companies||[];const latest=Math.max(...cs.flatMap(c=>c.rows.map(r=>quarterKey(r.date))));const eligible=cs.filter(c=>{const m=new Map(c.rows.map(r=>[quarterKey(r.date),r]));return [m.get(latest),m.get(latest-1)].every(r=>r&&Number.isFinite(r.inventoryYoy)&&Number.isFinite(r.revenueYoy))}).length;document.getElementById('inventory-coverage').textContent=cs.length?eligible+' / '+cs.length:'—';document.getElementById('inventory-period').textContent=Number.isFinite(latest)?qlabel(latest)+' · 점도표 좌표 확보 기업':'재고 사이클 좌표 확보 기업';document.getElementById('supply-asof').textContent='공급망 데이터 기준일 '+(data.memoryCycle?.as_of||'—');for(let id of ['spread','vix']){let m=metrics.find(x=>x.id===id),h=m?valid(m):[];document.getElementById(id).textContent=h.length?fmt(h.at(-1)[1],m)+' '+m.unit:'—'}let fs=document.getElementById('filters');fs.replaceChildren();for(let f of ['전체',...new Set(metrics.map(m=>m.group))]){let b=add(fs,'button',f===filter?'active':'',f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{filter=f;render()}}renderCredit(start,end);let cards=document.getElementById('cards');cards.replaceChildren();for(let m of metrics.filter(x=>!['orcl','crwv'].includes(x.id)&&(filter==='전체'||x.group===filter))){let h=valid(m),last=h.at(-1),p=add(cards,'article','metric');p.dataset.metric=m.id;let top=add(p,'div','metric-top');add(top,'span','eyebrow',m.group);add(top,'span',last?'status ok':'status',last?'관측치 확보':'미수집');add(p,'h3','',m.name);let val=add(p,'div','value',last?fmt(last[1],m):'—');if(last)add(val,'span','unit',m.unit);add(p,'div','meta',last?'관측일 '+last[0]+' · '+m.frequency:m.frequency+' · 수치 미확보');if(h.length>1){let delta=last[1]-h.at(-2)[1];add(p,'div','change','직전 관측 대비 '+(delta>0?'+':'')+fmt(delta,m)+' '+m.unit)}let [ms,me]=metricWindow(m);spark(p,h.filter(x=>Date.parse(x[0])>=ms&&Date.parse(x[0])<=me),m);add(p,'div','meta',m.note);link(p,m.source,m.url);for(let u of (m.historySources||[]).filter(u=>u!==m.url))link(p,'과거 관측값 참고 출처',u)}try{renderRamp()}catch(e){console.error('Ramp rendering error',e);const root=document.getElementById('ramptokenomics');root.replaceChildren();add(root,'p','muted','Ramp 차트를 표시하지 못했습니다. 원본 데이터는 별도 확인해 주세요.');link(root,'Ramp 원본','https://ramp.com/data/ai-index')}try{renderMemory()}catch(e){console.error('Memory cycle rendering error',e);const root=document.getElementById('memorycycle');root.replaceChildren();add(root,'p','muted','메모리 사이클 차트를 표시하지 못했습니다.')}renderWeek();renderPolicy()}let selectedWeek='';function renderWeek(){let weeks=Array.isArray(data.weeklyBriefings)?data.weeklyBriefings:[],sel=document.getElementById('weekselect');sel.replaceChildren();for(let w of weeks){let o=add(sel,'option','',w.period);o.value=w.id}let w=weeks.find(x=>x.id===selectedWeek)||weeks[0];if(w){selectedWeek=w.id;sel.value=w.id}sel.disabled=!weeks.length;document.getElementById('weekperiod').textContent=w?.period||'등록된 주차 없음';document.getElementById('weekscope').textContent=w?.scope||'';let ng=document.getElementById('newsgrid');ng.replaceChildren();let items=w?.news||data.news||[];for(let i=0;i<items.length;i++){let n=items[i],p=add(ng,'article','panel news');add(p,'div','newsnum','NEWS / '+String(i+1).padStart(2,'0'));add(p,'h3','',n.title);add(p,'p','muted',n.summary);add(p,'p','muted',n.date||'');link(p,n.source||'원문',n.url)}if(!items.length)add(ng,'p','muted','검증된 뉴스가 아직 없습니다.');}
+function render(){stopMemory();let metrics=data.metrics;let [start,end]=window3();document.getElementById('chartperiod').textContent='유동성 3개월 · Ramp 사용량 26주 · 토큰 단가 6개월/전체 · B200 30일 · CDS 40일';document.getElementById('asof').textContent=data.as_of||'—';document.getElementById('coverage').textContent=metrics.filter(m=>valid(m).length).length+' / '+metrics.length;const cs=data.memoryCycle?.companies||[];const latest=Math.max(...cs.flatMap(c=>c.rows.map(r=>quarterKey(r.date))));const eligible=cs.filter(c=>{const m=new Map(c.rows.map(r=>[quarterKey(r.date),r]));return [m.get(latest),m.get(latest-1)].every(r=>r&&Number.isFinite(r.inventoryYoy)&&Number.isFinite(r.revenueYoy))}).length;document.getElementById('inventory-coverage').textContent=cs.length?eligible+' / '+cs.length:'—';document.getElementById('inventory-period').textContent=Number.isFinite(latest)?qlabel(latest)+' · 점도표 좌표 확보 기업':'재고 사이클 좌표 확보 기업';document.getElementById('supply-asof').textContent='공급망 데이터 기준일 '+(data.memoryCycle?.as_of||'—');for(let id of ['spread','vix']){let m=metrics.find(x=>x.id===id),h=m?valid(m):[];document.getElementById(id).textContent=h.length?fmt(h.at(-1)[1],m)+' '+m.unit:'—'}let fs=document.getElementById('filters');fs.replaceChildren();for(let f of ['전체',...new Set(metrics.map(m=>m.group))]){let b=add(fs,'button',f===filter?'active':'',f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{filter=f;render()}}renderCredit(start,end);let cards=document.getElementById('cards');cards.replaceChildren();for(let m of metrics.filter(x=>!['orcl','crwv'].includes(x.id)&&(filter==='전체'||x.group===filter))){let h=valid(m),last=h.at(-1),p=add(cards,'article','metric');p.dataset.metric=m.id;let top=add(p,'div','metric-top');add(top,'span','eyebrow',m.group);add(top,'span',last?'status ok':'status',last?'관측치 확보':'미수집');add(p,'h3','',m.name);let val=add(p,'div','value',last?fmt(last[1],m):'—');if(last)add(val,'span','unit',m.unit);add(p,'div','meta',last?'관측일 '+last[0]+' · '+m.frequency:m.frequency+' · 수치 미확보');if(h.length>1){let delta=last[1]-h.at(-2)[1];add(p,'div','change','직전 관측 대비 '+(delta>0?'+':'')+fmt(delta,m)+' '+m.unit)}let [ms,me]=metricWindow(m);spark(p,h.filter(x=>Date.parse(x[0])>=ms&&Date.parse(x[0])<=me),m);add(p,'div','meta',m.note);link(p,m.source,m.url);for(let u of (m.historySources||[]).filter(u=>u!==m.url))link(p,'과거 관측값 참고 출처',u)}try{renderRamp()}catch(e){console.error('Ramp rendering error',e);const root=document.getElementById('ramptokenomics');root.replaceChildren();add(root,'p','muted','Ramp 차트를 표시하지 못했습니다. 원본 데이터는 별도 확인해 주세요.');link(root,'Ramp 원본','https://ramp.com/data/ai-index')}try{renderMemory()}catch(e){console.error('Memory cycle rendering error',e);const root=document.getElementById('memorycycle');root.replaceChildren();add(root,'p','muted','메모리 사이클 차트를 표시하지 못했습니다.')}renderWeek();renderPolicy()}let selectedWeek='';function renderWeek(){let weeks=Array.isArray(data.weeklyBriefings)?data.weeklyBriefings:[],sel=document.getElementById('weekselect');sel.replaceChildren();for(let w of weeks){let o=add(sel,'option','',w.period);o.value=w.id}let w=weeks.find(x=>x.id===selectedWeek)||weeks[0];if(w){selectedWeek=w.id;sel.value=w.id}sel.disabled=!weeks.length;document.getElementById('weekperiod').textContent=w?.period||'등록된 주차 없음';document.getElementById('weekscope').textContent=w?.scope||'';let ng=document.getElementById('newsgrid');ng.replaceChildren();let items=w?.news||data.news||[];for(let i=0;i<items.length;i++){let n=items[i],p=add(ng,'article','panel news');add(p,'div','newsnum','NEWS / '+String(i+1).padStart(2,'0'));add(p,'h3','',n.title);add(p,'p','muted',n.summary);add(p,'p','muted',n.date||'');link(p,n.source||'원문',n.url)}if(!items.length)add(ng,'p','muted','검증된 뉴스가 아직 없습니다.');}
 // Policy statements are independent of the archived overnight-news week selector.
 let policyStance='전체',policyGroup='전체';
 function renderPolicy(){
@@ -281,5 +473,5 @@ function renderPolicy(){
  const past=updates.filter(x=>x.date!==u?.date);if(past.length){const details=add(root,'details','policy-history');add(details,'summary','','이전 주간 업데이트 '+past.length+'건');for(const v of past){const a=add(details,'article','');add(a,'div','meta',v.date);add(a,'h3','',v.title);add(a,'p','',v.summary);if(v.url)link(a,v.source||'원문',v.url)}}
  add(root,'p','policy-method',cfg.method||'실제 공개 발언 및 기관 전망 요약. 인물의 고정 성향이 아닌 발언별 분류. 투자 권고가 아닙니다.');
 }
-document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.1 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render()}).catch(e=>{console.error('Dashboard initialization failed',e);document.getElementById('loadstate').textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
+document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.1 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render();if(location.hash==='#ramptokenomics')document.getElementById('ramptokenomics').scrollIntoView({behavior:'instant',block:'start'})}).catch(e=>{console.error('Dashboard initialization failed',e);document.getElementById('loadstate').textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
 </script></body></html>
