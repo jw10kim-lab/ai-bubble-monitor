@@ -19,7 +19,7 @@ a:hover{background:var(--yellow)}
 h1,h2,h3,p{margin:0}p+p{margin-top:8px}
 h1,h2,h3,.value,.eyebrow,.brand,.navlinks a,.policy-name,.newsnum,.byline,#hero-insight,.overview .meta:first-child{font:400 24px/1.3 var(--hand);color:var(--ink)}
 h1,h2,h3,.brand{-webkit-text-stroke:.018em}
-h2{font-size:32px}h3{font-size:24px}h1{font-size:clamp(32px,3.7vw,48px);line-height:1.06}
+h2{font-size:32px}h3{font-size:24px}h1{font-size:clamp(29px,3.4vw,43px);line-height:1.06;transform:translateY(-.065em)}
 .eyebrow,.newsnum{font-size:17px;letter-spacing:.02em}
 .muted,.meta,.status,.coverage-note,.policy-role,.policy-date,.policy-method,.policy-filter-count{color:var(--muted)}
 svg text{font-family:var(--body);font-variant-numeric:tabular-nums}
@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid v
 .hero{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:0;padding:34px 0 38px}
 .hero-title{display:flex;flex-direction:column;align-items:center;padding:0 9% 0 0}
 .mascot{width:40%;max-width:168px;transform:rotate(-3deg);margin-bottom:2px}
-.question{isolation:isolate;position:relative;text-align:center;display:grid;place-items:center;width:100%;max-width:414px;aspect-ratio:2.72}
+.question{container-type:inline-size;isolation:isolate;position:relative;text-align:center;display:grid;place-items:center;width:100%;max-width:414px;aspect-ratio:2.72}
 .oval{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-1.7deg);z-index:-1}
 .byline{position:relative;font-size:clamp(15px,1.5vw,19px);margin:15px 0 0 7%;text-align:center;line-height:1.28}
 .curl{position:absolute;width:14%;left:-16%;bottom:42%}
@@ -201,7 +201,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
  .nav{display:block;text-align:center;padding:7px 0}.brand{width:max-content;margin:auto}
  .navlinks{margin-top:3px;justify-content:center;gap:22px}
  .hero{grid-template-columns:1fr;padding:20px 0 26px;gap:25px}
- .hero-title{padding:0}.question{width:min(385px,100%)}h1{font-size:44px}
+ .hero-title{padding:0}.question{width:min(385px,100%)}h1{font-size:40px}
  .mascot{max-width:136px}
  .byline{font-size:18px;margin-left:25px}
  .weekly{border:0;border-top:2px dotted #aaa;padding:20px 0 0}
@@ -224,7 +224,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
  .navlinks{justify-content:space-between;gap:13px;overflow-x:auto;scrollbar-width:thin;padding:2px}
  .navlinks a{font-size:18px}.brand{font-size:24px}.brand svg{width:36px}
  .hero{gap:20px;padding:18px 0 22px}
- h1{font-size:clamp(30px,10.1vw,43px)}
+ h1{font-size:clamp(27px,9.2vw,40px)}
  .byline{font-size:clamp(14px,4.2vw,18px);margin:11px 0 0 21px}
  .top-policy-update .eyebrow{font-size:17px;margin-bottom:7px}
  .top-policy-update h3,.policy-update h3{font-size:24px}
@@ -255,6 +255,14 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
  .overview .meta:first-child{font-size:17px}.overview .meta svg{width:22px;height:22px}
  .stamp{display:grid}.panel,.metric{padding:13px}
 }
+@supports (font-size:1cqi){.question h1{font-size:10.35cqi}}
+@media(max-width:500px){
+ .navlinks{gap:6px;padding:0 2px}
+ .navlinks a{font-size:clamp(16px,4.6vw,19px);padding:8px 0}
+ .navlinks a span{display:none}
+ .byline{max-width:86%;text-wrap:balance}
+ .curl{left:-13%;width:12%}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style></head><body>
@@ -270,7 +278,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
       AI Bubble Monitor
     </a>
     <nav class="navlinks" aria-label="주요 섹션">
-      <a href="#metrics">시장 지표</a><a href="#supply">공급망 재고</a><a href="#news">주간 브리핑</a><a href="#investor">월가/연준 발언</a><a href="#method">데이터 가이드</a>
+      <a href="#metrics">시장 지표</a><a href="#supply" aria-label="공급망 재고">공급망<span> 재고</span></a><a href="#news" aria-label="주간 브리핑"><span>주간 </span>브리핑</a><a href="#investor" aria-label="월가/연준 발언">월가/연준<span> 발언</span></a><a href="#method" aria-label="데이터 가이드"><span>데이터 </span>가이드</a>
     </nav>
   </div>
 </header>
