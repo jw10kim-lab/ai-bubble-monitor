@@ -1,18 +1,18 @@
-# AI Bubble Monitor — Pastel research
+# AI Bubble Monitor — Pen and paper
 
-The user-selected pastel reference was applied on 2026-12-18. The website, weekly infographic and Gmail body use the same palette. `theme.json` is the shared token reference; `email-template.html` is the delivery shell. Keep this palette when updating weekly data.
+## Website · UI 3.2
 
-## Visual direction
+The web UI uses white paper, black ink, neutral grays and exactly two pastel accents. Sky blue #D6EDF9 and light yellow #FFF1A6 work as highlighter marks, chart areas and selection cues. Use the CSS variables in index.html for the website. Keep the hand-drawn mascot, pen circles, stars, arrows, dotted rules and numbered section headings. Use the bundled Single Day and Patrick Hand web fonts for headings, navigation and prominent numbers. Use plain type for longer notes, precise dates, labels and tables. Font licenses are in assets/fonts.
 
-Use ivory #FDFBF9 with soft rose, sky, lavender and mint radial backgrounds. Cards are white or gently tinted, with 24px corners and a subtle purple shadow. Text is deep violet gray #3B384A. Important metadata uses #6B657B instead of the reference's low-contrast decorative #8E8A9E. Preserve current dashboard sections, data dates, chart definitions and interactions.
-
-The six chart colors in theme.json have at least 4.7:1 contrast on white. Use them for lines, points and colored labels, with light tints for fills. Keep distinct series labels, focus states, actual observation dates, missing-data gaps and semantic inventory phases. Do not assign an investment judgment solely from a positive or negative number.
+Keep dark strokes, distinct dashes, filled or hollow points and labeled keys on the charts. Preserve date windows, missing-data gaps, controls, source links, keyboard navigation and observation dates. Retain the semantic inventory phases. Color alone does not indicate risk or investment merit. The infographic and delivery templates have their own palette below.
 
 ## Responsive layout
 
 At desktop widths, preserve the overview grid, metrics and news cards. At narrow widths, stack panels and allow wrapped controls. At widths below 360px, stack the three supply-chain KPI cells. Keep the Ramp chart's internal horizontal scroll wrapper rather than clipping the chart or allowing page-wide overflow. Preserve the existing map controls and keyboard interaction.
 
 ## Weekly infographic and Gmail
+
+For email and the associated images, continue using the palette in theme.json and the delivery shell in email-template.html.
 
 Render the pastel palette into all infographic panels, including the cover, chart backgrounds, labels and warnings. The cover is light lavender with dark text; use lavender, rose, sky and mint section accents. Prior dark-green covers and lime accents are superseded.
 
