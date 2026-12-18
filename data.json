@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-18",
   "metrics": [
     {
       "id": "spread",
@@ -9,7 +9,7 @@
       "frequency": "일간",
       "source": "FRED · SOFR/IORB (일부 YCharts 재인용)",
       "url": "https://fred.stlouisfed.org/series/SOFR",
-      "note": "SOFR−IORB(bp), 동일 관측일 SOFR FRED 원자료와 연준 IORB 시행 공지 대조. 2026-09-08~12-09 전체 재계산(9/17 이전 3.65%, 9/17~12/09 3.90%; 12/10부터 4.15%). 미공개/휴일은 공란. 12/10 SOFR 미발표. 양(+)의 지속은 조달 압력의 단서이나 월말 수급 고려.",
+      "note": "SOFR−IORB(bp), 동일 관측일 SOFR FRED 원자료와 연준 IORB 시행 공지 대조. 2026-09-08~12-09 전체 재계산(9/17 이전 3.65%, 9/17~12/09 3.90%; 12/10부터 4.15%). 미공개/휴일은 공란. 12/10 SOFR 미발표. 양(+)의 지속은 조달 압력의 단서이나 월말 수급 고려. | 12/10~16 공개 SOFR와 12/10 시행 IORB 4.15% 대조 갱신. 3개월 전체 재대조용 CSV 접근 실패로 기존 12/09 이전 확인값 유지.",
       "history": [
         [
           "2026-08-25",
@@ -314,6 +314,26 @@
         [
           "2026-12-09",
           1
+        ],
+        [
+          "2026-12-10",
+          0
+        ],
+        [
+          "2026-12-11",
+          -2
+        ],
+        [
+          "2026-12-14",
+          -1
+        ],
+        [
+          "2026-12-15",
+          5
+        ],
+        [
+          "2026-12-16",
+          3
         ]
       ],
       "decimals": 0,
@@ -324,7 +344,8 @@
         "https://fred.stlouisfed.org/series/SOFR",
         "https://fred.stlouisfed.org/data/SOFR",
         "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a1.htm",
-        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm"
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm?v=2"
       ],
       "referenceZero": true
     },
@@ -336,7 +357,7 @@
       "frequency": "일간",
       "source": "FRED · CBOE",
       "url": "https://fred.stlouisfed.org/data/VIXCLS",
-      "note": "CBOE VIX 종가. 12/01~02 FRED 최신 원자료로 정정, 12/03~09 FRED; 12/10 26.23은 Reuters의 Cboe 종가 보도(후속 FRED 확인 필요).",
+      "note": "CBOE VIX 종가 FRED 12/17 공개분: 12/16 23.77. 12/10 26.23 원자료 재확인.",
       "history": [
         [
           "2026-08-25",
@@ -645,6 +666,22 @@
         [
           "2026-12-10",
           26.23
+        ],
+        [
+          "2026-12-11",
+          23.25
+        ],
+        [
+          "2026-12-14",
+          24.61
+        ],
+        [
+          "2026-12-15",
+          25.4
+        ],
+        [
+          "2026-12-16",
+          23.77
         ]
       ],
       "decimals": 2,
@@ -661,7 +698,7 @@
       "frequency": "주간",
       "source": "FRED · WTREGEN",
       "url": "https://fred.stlouisfed.org/data/WTREGEN",
-      "note": "FRED WTREGEN 주간 평균, 백만 달러를 십억 달러로 환산. 12/09 종료 주간 867.519B.",
+      "note": "FRED WTREGEN 주간 평균, 백만 달러를 십억 달러로 환산. 12/16 종료 주간 849.676B.",
       "history": [
         [
           "2026-08-26",
@@ -726,6 +763,10 @@
         [
           "2026-12-09",
           867.519
+        ],
+        [
+          "2026-12-16",
+          849.676
         ]
       ],
       "decimals": 2,
@@ -804,34 +845,6 @@
       "url": "https://data.ornn.com/markets/b200",
       "note": "Ornn OCPI-B200 recent settled values: 최근 30개 일별 정산값. GPU 1개당 시간당 달러. 실제 체결 기반 지수; 재배포 및 상업적 사용은 Ornn 이용약관에 따름.",
       "history": [
-        [
-          "2026-11-11",
-          9.84
-        ],
-        [
-          "2026-11-12",
-          9.78
-        ],
-        [
-          "2026-11-13",
-          9.72
-        ],
-        [
-          "2026-11-14",
-          9.66
-        ],
-        [
-          "2026-11-15",
-          9.66
-        ],
-        [
-          "2026-11-16",
-          9.7
-        ],
-        [
-          "2026-11-17",
-          9.43
-        ],
         [
           "2026-11-18",
           9.21
@@ -923,6 +936,34 @@
         [
           "2026-12-10",
           8.56
+        ],
+        [
+          "2026-12-11",
+          8.56
+        ],
+        [
+          "2026-12-12",
+          8.57
+        ],
+        [
+          "2026-12-13",
+          8.53
+        ],
+        [
+          "2026-12-14",
+          8.5
+        ],
+        [
+          "2026-12-15",
+          8.52
+        ],
+        [
+          "2026-12-16",
+          8.46
+        ],
+        [
+          "2026-12-17",
+          8.35
         ]
       ],
       "decimals": 2,
@@ -937,28 +978,8 @@
       "frequency": "일간",
       "source": "Open-Sourced Rates Observatory · SEC/DTCC public tape",
       "url": "https://irates.today/name/oracle.html",
-      "note": "irates.today 5년 CDS 공개 실제 거래 기록, 2026-10-15~12-10 원본 최신 40행(전체 표 재대조), 비거래일 null. 12/04 표의 391.5bp(헤드라인은 반올림 392), 12/07~10 5년 거래 없음. Reuters Markit 384.87bp는 별도 정의로 미병합.",
+      "note": "irates.today/DTCC 공개 5년 거래 원본 최신 40행(10/22~12/17) 재대조. 12/04 391.5bp 이후 5년 실측 없음; 공란 유지. 호가나 다른 만기와 혼합하지 않음.",
       "history": [
-        [
-          "2026-10-15",
-          302
-        ],
-        [
-          "2026-10-16",
-          null
-        ],
-        [
-          "2026-10-19",
-          null
-        ],
-        [
-          "2026-10-20",
-          342.5
-        ],
-        [
-          "2026-10-21",
-          317.5
-        ],
         [
           "2026-10-22",
           314
@@ -1098,6 +1119,26 @@
         [
           "2026-12-10",
           null
+        ],
+        [
+          "2026-12-11",
+          null
+        ],
+        [
+          "2026-12-14",
+          null
+        ],
+        [
+          "2026-12-15",
+          null
+        ],
+        [
+          "2026-12-16",
+          null
+        ],
+        [
+          "2026-12-17",
+          null
         ]
       ],
       "decimals": 1,
@@ -1114,35 +1155,19 @@
       "frequency": "일간",
       "source": "Open-Sourced Rates Observatory · SEC/DTCC public tape",
       "url": "https://irates.today/name/coreweave.html",
-      "note": "irates.today 5년 CDS 공개 실제 거래 기록, 2026-10-15~12-10 원본 최신 40행(전체 표 재대조), 비거래일 null. 12/10 단일 거래 20.5bp는 직전 1132.4bp 대비 극단적 이상치로 원본 그대로 기록하되 시장 대표 호가로 해석하지 않음. 환산·계약조건 추가 검증 필요.",
+      "note": "irates.today/DTCC 공개 5년 거래 원본 최신 40행(10/21~12/16) 재대조. upfront 거래의 환산 스프레드. 12/10 이전 저장 20.5bp는 최신 원본 1185.1bp로 정정(12/07~08도 원본 개정값 반영). 12/16 1297.4bp(5건). 정정 원인 미공개; 대표 호가 아님.",
       "history": [
-        [
-          "2026-10-15",
-          1029.1
-        ],
-        [
-          "2026-10-16",
-          935
-        ],
-        [
-          "2026-10-19",
-          1082.6
-        ],
-        [
-          "2026-10-20",
-          1150.1
-        ],
         [
           "2026-10-21",
           null
         ],
         [
           "2026-10-22",
-          1129.3
+          1148.9
         ],
         [
           "2026-10-23",
-          1117.7
+          1137.3
         ],
         [
           "2026-10-26",
@@ -1150,7 +1175,7 @@
         ],
         [
           "2026-10-27",
-          991.1
+          1010.8
         ],
         [
           "2026-10-28",
@@ -1166,15 +1191,15 @@
         ],
         [
           "2026-11-02",
-          1105
+          1130.1
         ],
         [
           "2026-11-03",
-          1092.6
+          1118
         ],
         [
           "2026-11-04",
-          1107.7
+          1134
         ],
         [
           "2026-11-05",
@@ -1186,11 +1211,11 @@
         ],
         [
           "2026-11-09",
-          1123.7
+          1153.3
         ],
         [
           "2026-11-10",
-          1126.5
+          1156.8
         ],
         [
           "2026-11-11",
@@ -1202,7 +1227,7 @@
         ],
         [
           "2026-11-13",
-          947
+          976.4
         ],
         [
           "2026-11-16",
@@ -1214,11 +1239,11 @@
         ],
         [
           "2026-11-18",
-          1082
+          1116.1
         ],
         [
           "2026-11-19",
-          1128.6
+          1164.4
         ],
         [
           "2026-11-20",
@@ -1226,11 +1251,11 @@
         ],
         [
           "2026-11-23",
-          1095.7
+          1133
         ],
         [
           "2026-11-24",
-          1319.9
+          1364.6
         ],
         [
           "2026-11-25",
@@ -1246,27 +1271,27 @@
         ],
         [
           "2026-12-01",
-          1167.3
+          1211.7
         ],
         [
           "2026-12-02",
-          1172.9
+          1218.1
         ],
         [
           "2026-12-03",
-          1114.4
+          1158.3
         ],
         [
           "2026-12-04",
-          1207.8
+          1255.9
         ],
         [
           "2026-12-07",
-          1102.6
+          1150.3
         ],
         [
           "2026-12-08",
-          1132.4
+          1180
         ],
         [
           "2026-12-09",
@@ -1274,7 +1299,23 @@
         ],
         [
           "2026-12-10",
-          20.5
+          1185.1
+        ],
+        [
+          "2026-12-11",
+          null
+        ],
+        [
+          "2026-12-14",
+          null
+        ],
+        [
+          "2026-12-15",
+          1285.1
+        ],
+        [
+          "2026-12-16",
+          1297.4
         ]
       ],
       "decimals": 1,
@@ -1286,56 +1327,99 @@
   ],
   "news": [
     {
-      "date": "2026-12-10 KST 04:00",
-      "source": "Federal Reserve · 공식 발표",
-      "title": "연준 25bp 인상, 2027년 추가 긴축 전망",
-      "summary": "12대 0으로 기준금리 범위를 4.00~4.25%로 인상. 2027년 말 점도표 중앙값 4.6%, 2027년 PCE 물가 전망 2.4%. AI 투자 할인율에 부담.",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+      "date": "2026-12-17",
+      "source": "Micron IR",
+      "title": "Micron 매출 신기록, 다음 분기 성장률은 둔화",
+      "summary": "FY27 Q1 매출 636.13억 달러, Q2 가이던스 680억 달러(±15억 달러)로 직전 분기 대비 약 6.9% 증가 전망. 12/17 16:01 ET 발표.",
+      "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter"
     },
     {
-      "date": "2026-12-04 (현지)",
-      "source": "Reuters · 날짜 기준 보충",
-      "title": "Oracle CDS와 회사채 수익률 고점",
-      "summary": "OpenAI 노출 및 자본조달 부담에 신용 위험 확대. Markit 5년 CDS 384.87bp와 공개 거래표 391.5bp는 다른 기준이므로 구별.",
-      "url": "https://www.reuters.com/business/oracles-five-year-cds-widens-new-peak-bond-yield-hits-record-high-2026-12-04/"
+      "date": "2026-12-17",
+      "source": "Reuters",
+      "title": "미 기술주 반등, 나스닥 4.14% 상승",
+      "summary": "반도체주 중심 반등으로 나스닥 4.14%, S&P 500 3.19% 상승. 실적 발표 전후 신용·수익화 위험은 별도 확인 필요.",
+      "url": "https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/"
     },
     {
-      "date": "2026-12-10 (현지)",
-      "source": "Reuters · 날짜 기준 보충",
-      "title": "Nscale, 웨스트버지니아 AI 캠퍼스 공사 일시 중단",
-      "summary": "자금조달 지연으로 Anthropic 관련 데이터센터 공사를 중단. 계약 수요와 실제 자금 집행·공사 진행을 구별할 필요.",
-      "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+      "date": "2026-12-17",
+      "source": "Reuters",
+      "title": "연준 인사들, 물가 안정에는 동의하나 추가 인상 폭은 이견",
+      "summary": "Hammack은 추가 인상을 지지하고 Goolsbee는 AI 데이터센터의 수요발 물가 압력을 우려했다. Bowman은 최근 긴축 효과 확인을 강조했다.",
+      "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
     },
     {
-      "date": "2026-12-10 (현지)",
-      "source": "Reuters · 날짜 기준 보충",
-      "title": "NVIDIA 공시, 데이터센터 파트너의 자금·전력 제약 공개",
-      "summary": "지연됐던 분기 공시에서 내부통제 취약성과 파트너의 자금조달·부지·전력 확보 위험을 설명. 기존 재무제표 재작성 필요는 없다고 공시.",
-      "url": "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/"
+      "date": "2026-12-16",
+      "source": "Reuters",
+      "title": "OpenAI 추가 신용 확보 과정에서 은행의 신중론",
+      "summary": "관계자 보도에 따르면 추가 신용 확보에 일부 은행이 저항하고 있다. 계약 수요와 자금조달 능력을 구분할 필요.",
+      "url": "https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/"
     },
     {
-      "date": "2026-12-09 (현지)",
-      "source": "Reuters · 날짜 기준 보충",
-      "title": "Broadcom, FY2027 AI 반도체 매출 전망 상향",
-      "summary": "AI 반도체 수요 강세를 근거로 연간 전망을 높였다. 인프라 자금조달 위험과 반도체 주문 증가가 동시에 나타나는 국면.",
-      "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/"
+      "date": "2026-12-16",
+      "source": "Reuters",
+      "title": "Micron·Apple 미국산 메모리 협력 확대",
+      "summary": "미국 생산 메모리 공급 협력 규모 85억 달러로 보도됐다.",
+      "url": "https://www.reuters.com/business/retail-consumer/micron-apple-sign-85-billion-deal-us-made-memory-chips-2026-12-16/"
     },
     {
-      "date": "2026-12-10 (현지)",
-      "source": "Reuters · 미국 장마감 / 최초 게시 시각 미확인",
-      "title": "미국 증시 급락, AI 자금조달 불안 재부각",
-      "summary": "S&P 500 -2.91%, Nasdaq -3.03%, SOX -4.7%; VIX 26.23. 연준 추가 인상 전망과 데이터센터 금융 리스크가 겹쳤다.",
-      "url": "https://www.reuters.com/business/wall-st-futures-drop-nvidia-warning-hawkish-fed-sap-sentiment-2026-12-10/"
-    },
-    {
-      "date": "2026-12-09 (현지)",
-      "source": "Ramp · 공식 월간 데이터 / 날짜 기준 보충",
-      "title": "기업 AI 유료 도입률 57.8%, 토큰 사용량 증가",
-      "summary": "11월 도입률 57.76175%, 12/04 종료 주 토큰 사용량 +17.2%, 지출 +2.5% (11/06 대비). 사용량 대비 지출 증가 속도가 낮았다.",
-      "url": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+      "date": "2026-12-15",
+      "source": "Reuters",
+      "title": "Oracle 클라우드 성장과 자금조달 계획에 주가 반등",
+      "summary": "2분기 신규 클라우드 계약 420억 달러 보도. 데이터센터 조기 완공과 자금 계획이 투자 심리를 개선했지만 CDS는 신규 5년 거래 미확보.",
+      "url": "https://www.reuters.com/business/oracle-rises-cloud-growth-eases-funding-worries-ai-fears-linger-2026-12-15/"
     }
   ],
   "weeklyBriefings": [
+    {
+      "id": "2026-W51",
+      "period": "2026-12-11 ~ 2026-12-18",
+      "as_of": "2026-12-18",
+      "scope": "2026-12-11~18 07:00 KST 확인 가능 공개 자료. 미국 현지 날짜 표시. 일부 Reuters 기사는 최초 게시 시각이 야간 범위 밖이거나 정확한 시각 확인이 어려워 주간 보완 기사로 분류. B200/CDS 30/40행 갱신; FRED 최신 확인분 12/16까지; Ramp 공급자/가격 전체 표 미확보, 이전 시계열 유지. 22개 기업의 과거 공백 전수 보강 미완료.",
+      "news": [
+        {
+          "date": "2026-12-17",
+          "source": "Micron IR",
+          "title": "Micron 매출 신기록, 다음 분기 성장률은 둔화",
+          "summary": "FY27 Q1 매출 636.13억 달러, Q2 가이던스 680억 달러(±15억 달러)로 직전 분기 대비 약 6.9% 증가 전망. 12/17 16:01 ET 발표.",
+          "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter"
+        },
+        {
+          "date": "2026-12-17",
+          "source": "Reuters",
+          "title": "미 기술주 반등, 나스닥 4.14% 상승",
+          "summary": "반도체주 중심 반등으로 나스닥 4.14%, S&P 500 3.19% 상승. 실적 발표 전후 신용·수익화 위험은 별도 확인 필요.",
+          "url": "https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/"
+        },
+        {
+          "date": "2026-12-17",
+          "source": "Reuters",
+          "title": "연준 인사들, 물가 안정에는 동의하나 추가 인상 폭은 이견",
+          "summary": "Hammack은 추가 인상을 지지하고 Goolsbee는 AI 데이터센터의 수요발 물가 압력을 우려했다. Bowman은 최근 긴축 효과 확인을 강조했다.",
+          "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+        },
+        {
+          "date": "2026-12-16",
+          "source": "Reuters",
+          "title": "OpenAI 추가 신용 확보 과정에서 은행의 신중론",
+          "summary": "관계자 보도에 따르면 추가 신용 확보에 일부 은행이 저항하고 있다. 계약 수요와 자금조달 능력을 구분할 필요.",
+          "url": "https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/"
+        },
+        {
+          "date": "2026-12-16",
+          "source": "Reuters",
+          "title": "Micron·Apple 미국산 메모리 협력 확대",
+          "summary": "미국 생산 메모리 공급 협력 규모 85억 달러로 보도됐다.",
+          "url": "https://www.reuters.com/business/retail-consumer/micron-apple-sign-85-billion-deal-us-made-memory-chips-2026-12-16/"
+        },
+        {
+          "date": "2026-12-15",
+          "source": "Reuters",
+          "title": "Oracle 클라우드 성장과 자금조달 계획에 주가 반등",
+          "summary": "2분기 신규 클라우드 계약 420억 달러 보도. 데이터센터 조기 완공과 자금 계획이 투자 심리를 개선했지만 CDS는 신규 5년 거래 미확보.",
+          "url": "https://www.reuters.com/business/oracle-rises-cloud-growth-eases-funding-worries-ai-fears-linger-2026-12-15/"
+        }
+      ]
+    },
     {
       "id": "2026-W50",
       "period": "2026.12.04–12.11",
@@ -1570,12 +1654,12 @@
   },
   "rampTokenomics": {
     "as_of": "2026-12-11",
-    "latestWeek": "2026-12-04",
+    "latestWeek": "2026-12-11",
     "windowMonths": 6,
     "volume": {
       "source": "https://ramp.com/data/ai-index?detail=maker&metric=token-volume&mode=volume",
       "makerSource": "https://ramp.com/data/ai-index?detail=maker&metric=token-volume&mode=volume",
-      "note": "Ramp Historical data의 제공된 표에서 직접 옮긴 26주 데이터. Anthropic의 2026-11-15 종료 주 값=100인 상대 사용량 지수(절대 토큰 수 아님). 표에서 확인된 3개 공급자만 표시하며 다른 공급자는 포함하지 않음. 전체 시장 사용량과 구분. 출처: 사용자 제공 Ramp Historical data 표 및 원본 페이지. | 12/04 종료 주 공식 요약: 전체 표본 토큰 사용량 +17.2%, 지출 +2.5%(11/06 대비). 동일 정규화 26주 전체 표 미확보로 공급자별 지수는 11/15까지 기존 유지.",
+      "note": "Ramp Historical data의 제공된 표에서 직접 옮긴 26주 데이터. Anthropic의 2026-11-15 종료 주 값=100인 상대 사용량 지수(절대 토큰 수 아님). 표에서 확인된 3개 공급자만 표시하며 다른 공급자는 포함하지 않음. 전체 시장 사용량과 구분. 출처: 사용자 제공 Ramp Historical data 표 및 원본 페이지. | 12/04 종료 주 공식 요약: 전체 표본 토큰 사용량 +17.2%, 지출 +2.5%(11/06 대비). 동일 정규화 26주 전체 표 미확보로 공급자별 지수는 11/15까지 기존 유지. | 12/11 종료 주 전체 표본 사용량 +13.3%, 지출 +12.2%(11/13 대비). 26주 동일 정규화 표 미확보로 공급자별 지수 유지(11/15).",
       "makerSeries": [
         "Anthropic",
         "OpenAI",
@@ -1791,12 +1875,12 @@
           ]
         }
       ],
-      "momVolumePct": 17.2,
-      "momSpendPct": 2.5
+      "momVolumePct": 13.3,
+      "momSpendPct": 12.2
     },
     "price": {
       "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price",
-      "note": "Ramp AI Token Price Tracker, 100만 토큰당 실제 지출액. 기존 공개 요약표 6개 관측점 및 사용자 제공 원본 Historical data 2026-11-19~27 일별 9개 관측점. 전체 이력 미확보; 관측일 그대로 유지, 미확보 값 추정 없음. | 12/04 종료 주 공식 요약의 반올림 가격: 혼합 $0.43, OpenAI $0.35, Anthropic $0.48. 전체 Historical data 미확보로 기존 일별 원자료 시계열 유지.",
+      "note": "Ramp AI Token Price Tracker, 100만 토큰당 실제 지출액. 기존 공개 요약표 6개 관측점 및 사용자 제공 원본 Historical data 2026-11-19~27 일별 9개 관측점. 전체 이력 미확보; 관측일 그대로 유지, 미확보 값 추정 없음. | 12/04 종료 주 공식 요약의 반올림 가격: 혼합 $0.43, OpenAI $0.35, Anthropic $0.48. 전체 Historical data 미확보로 기존 일별 원자료 시계열 유지. | 12/11 공식 요약 혼합 $0.43, OpenAI $0.36, Anthropic $0.47/100만 토큰(반올림). Historical data 전체 미확보로 기존 가격 시계열(11/27까지) 유지.",
       "series": [
         "OpenAI + Anthropic (blended)",
         "OpenAI",
@@ -2806,6 +2890,24 @@
             "inventoryYoy": 24.141232794733703,
             "revenueYoy": 379.26646045072914,
             "dio": 141.5282651072125
+          },
+          {
+            "date": "2026-12-03",
+            "fiscalYear": 2027,
+            "quarter": 1,
+            "inventory": 10993,
+            "revenue": 63613,
+            "cogs": 8448,
+            "days": 91,
+            "periodStart": "2026-09-04",
+            "sourceType": "기업 공식 IR 연결 US GAAP (잠정)",
+            "sourceUrls": [
+              "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter"
+            ],
+            "derivation": "reported single quarter",
+            "inventoryYoy": 33.97928092626448,
+            "revenueYoy": 366.2684160375284,
+            "dio": 118.41418087121212
           }
         ],
         "sources": [
@@ -3597,9 +3699,9 @@
             "date": "2026-06-30",
             "fiscalYear": 2026,
             "quarter": 2,
-            "inventory": 17985706.0,
-            "revenue": 79318746.0,
-            "cogs": 13327390.0,
+            "inventory": 17985706,
+            "revenue": 79318746,
+            "cogs": 13327390,
             "days": 91,
             "dio": 122.80718475260346,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -3608,11 +3710,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 17985706.0,
-              "quarterRevenue": 79318746.0,
-              "quarterCogs": 13327390.0,
-              "ytdRevenue": 131895033.0,
-              "ytdCogs": 24224263.0,
+              "inventory": 17985706,
+              "quarterRevenue": 79318746,
+              "quarterCogs": 13327390,
+              "ytdRevenue": 131895033,
+              "ytdCogs": 24224263,
               "receipt": "20260814003509"
             },
             "previousValues": {
@@ -3629,9 +3731,9 @@
             "date": "2026-09-30",
             "fiscalYear": 2026,
             "quarter": 3,
-            "inventory": 19355772.0,
-            "revenue": 104615483.0,
-            "cogs": 14962547.0,
+            "inventory": 19355772,
+            "revenue": 104615483,
+            "cogs": 14962547,
             "days": 92,
             "dio": 119.01256009421391,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -3640,11 +3742,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 19355772.0,
-              "quarterRevenue": 104615483.0,
-              "quarterCogs": 14962547.0,
-              "ytdRevenue": 236510516.0,
-              "ytdCogs": 39186810.0,
+              "inventory": 19355772,
+              "quarterRevenue": 104615483,
+              "quarterCogs": 14962547,
+              "ytdRevenue": 236510516,
+              "ytdCogs": 39186810,
               "receipt": "20261116001715"
             },
             "previousValues": {
@@ -18140,20 +18242,30 @@
     }
   },
   "policyWatch": {
-    "as_of": "2026-12-11",
-    "windowStart": "2026-11-11",
-    "windowEnd": "2026-12-11",
+    "as_of": "2026-12-18",
+    "windowStart": "2026-11-18",
+    "windowEnd": "2026-12-18",
     "latestUpdate": {
-      "date": "2026-12-11",
-      "periodStart": "2026-12-04",
-      "periodEnd": "2026-12-11",
-      "title": "연준 추가 긴축과 AI 프로젝트 자금조달 리스크 동시 부각",
-      "summary": "12월 FOMC는 25bp 인상을 만장일치로 결정했고 2027년 말 금리 중앙값은 4.6%다. 월가에서는 추가 긴축 경로가 예상보다 강하다는 평가와 인플레이션 둔화 시 인상 횟수가 줄 수 있다는 견해가 공존한다. Nscale 공사 중단과 Oracle 신용위험은 투자 실행 리스크를 보여주는 반면 Ramp 유료 도입률 및 토큰 사용량은 증가했다. CoreWeave 12/10 CDS 단일 거래 20.5bp는 이상치로 위험 해소로 단정할 수 없다.",
-      "watch": "2027년 실제 금리 경로, Oracle 실적·현금흐름, CoreWeave 후속 5년 거래와 계약 조건, B200 정산값, Micron 12/17 실적, 공급망 재고 갭.",
-      "source": "Federal Reserve · 12/09 SEP",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+      "date": "2026-12-18",
+      "periodStart": "2026-12-11",
+      "periodEnd": "2026-12-18",
+      "title": "AI 실수요 증가와 차입 비용 부담의 동시 확대",
+      "summary": "연준 내부는 추가 긴축 폭에 이견을 보인다. Micron 매출 기록과 Ramp 사용량 증가에도 CoreWeave 공개 CDS 1297.4bp, B200 임대료 하락은 수익화·금융 리스크를 따로 점검할 필요를 보여준다. 12/10 CoreWeave 과거 20.5bp는 원본 개정 1185.1bp로 정정.",
+      "watch": "AI 설비투자와 물가, 차입 비용, B200 임대료, Micron 가이던스 및 공급망 재고 갭.",
+      "source": "Reuters · 12/17",
+      "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
     },
     "updates": [
+      {
+        "date": "2026-12-18",
+        "periodStart": "2026-12-11",
+        "periodEnd": "2026-12-18",
+        "title": "AI 실수요 증가와 차입 비용 부담의 동시 확대",
+        "summary": "연준 내부는 추가 긴축 폭에 이견을 보인다. Micron 매출 기록과 Ramp 사용량 증가에도 CoreWeave 공개 CDS 1297.4bp, B200 임대료 하락은 수익화·금융 리스크를 따로 점검할 필요를 보여준다. 12/10 CoreWeave 과거 20.5bp는 원본 개정 1185.1bp로 정정.",
+        "watch": "AI 설비투자와 물가, 차입 비용, B200 임대료, Micron 가이던스 및 공급망 재고 갭.",
+        "source": "Reuters · 12/17",
+        "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      },
       {
         "date": "2026-12-11",
         "periodStart": "2026-12-04",
@@ -18196,6 +18308,54 @@
       }
     ],
     "entries": [
+      {
+        "id": "2026-12-17-hammack",
+        "date": "2026-12-17",
+        "name": "베스 해맥",
+        "role": "클리블랜드 연은 총재",
+        "group": "연준",
+        "stance": "매파",
+        "title": "2027년 추가 인상 지지",
+        "summary": "물가가 고착되기 전에 목표로 복귀하려면 추가 인상이 필요하다고 주장.",
+        "source": "Reuters · 12/17",
+        "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      },
+      {
+        "id": "2026-12-17-goolsbee",
+        "date": "2026-12-17",
+        "name": "오스탄 굴스비",
+        "role": "시카고 연은 총재",
+        "group": "연준",
+        "stance": "중립·신중",
+        "title": "AI 설비투자의 수요발 물가 압력 우려",
+        "summary": "데이터센터 건설에 따른 물가 상승 가능성을 지적하되 금리 경로를 미리 정하지 않겠다는 입장.",
+        "source": "Reuters · 12/17",
+        "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      },
+      {
+        "id": "2026-12-16-bowman",
+        "date": "2026-12-16",
+        "name": "미셸 보먼",
+        "role": "연준 감독 부의장",
+        "group": "연준",
+        "stance": "중립·신중",
+        "title": "최근 긴축 효과 확인 강조",
+        "summary": "경제 상황 변화에 따라 정책을 조정하고 최근 인상 효과를 살필 필요성을 강조.",
+        "source": "Reuters · 12/17",
+        "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      },
+      {
+        "id": "2026-12-15-williams",
+        "date": "2026-12-15",
+        "name": "존 윌리엄스",
+        "role": "뉴욕 연은 총재",
+        "group": "연준",
+        "stance": "매파",
+        "title": "2027년 추가 긴축 예상",
+        "summary": "물가 2% 복귀 예상 시점을 2029년으로 늦추고 추가 긴축 가능성을 언급.",
+        "source": "Reuters · 12/17",
+        "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      },
       {
         "id": "2026-12-09-warsh",
         "date": "2026-12-09",
