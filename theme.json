@@ -1,0 +1,90 @@
+{
+  "id": "pastel-2026-12-18",
+  "name": "Pastel research",
+  "updated": "2026-12-18",
+  "colors": {
+    "canvas": "#FDFBF9",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#F5F3FF",
+    "border": "#E9E3F0",
+    "grid": "#ECE8F0",
+    "ink": "#3B384A",
+    "muted": "#6B657B",
+    "decorative": "#8E8A9E",
+    "link": "#5B4B8A",
+    "lavender": "#C4B5FD",
+    "lavenderSoft": "#EDE9FE",
+    "rose": "#F9A8D4",
+    "roseSoft": "#FCE7F3",
+    "sky": "#BAE6FD",
+    "skySoft": "#E0F2FE",
+    "mint": "#A7F3D0",
+    "mintSoft": "#ECFDF5",
+    "peach": "#FED7AA",
+    "peachSoft": "#FFF7ED"
+  },
+  "chart": {
+    "lavender": "#7C64A8",
+    "rose": "#A8527D",
+    "sky": "#367A9C",
+    "mint": "#357C66",
+    "peach": "#996536",
+    "gold": "#897126"
+  },
+  "semantic": {
+    "warning": {
+      "background": "#FFF7ED",
+      "text": "#9A5C2D"
+    },
+    "verified": {
+      "background": "#ECFDF5",
+      "text": "#276C55"
+    },
+    "neutral": {
+      "background": "#EDE9FE",
+      "text": "#5B4B8A"
+    },
+    "increase": {
+      "background": "#FCE7F3",
+      "text": "#9D416C"
+    },
+    "decrease": {
+      "background": "#E0F2FE",
+      "text": "#2E6B8F"
+    }
+  },
+  "background": [
+    "radial-gradient(at 12% 10%, rgba(252,231,243,.85) 0px, transparent 50%)",
+    "radial-gradient(at 88% 12%, rgba(224,242,254,.85) 0px, transparent 48%)",
+    "radial-gradient(at 80% 88%, rgba(237,233,254,.85) 0px, transparent 52%)",
+    "radial-gradient(at 15% 85%, rgba(220,252,231,.72) 0px, transparent 48%)"
+  ],
+  "radii": {
+    "card": 24,
+    "small": 16,
+    "control": 12
+  },
+  "shadows": {
+    "soft": "0 10px 30px -12px rgba(138,122,168,.16)",
+    "card": "0 4px 16px -4px rgba(138,122,168,.10)"
+  },
+  "email": {
+    "maxWidth": 720,
+    "bodyFont": "\"Noto Sans KR\",\"Malgun Gothic\",Arial,sans-serif",
+    "imageMode": "cid-inline",
+    "fallbackBackground": "#FDFBF9",
+    "fallbackHeader": "#EDE9FE"
+  },
+  "infographic": {
+    "canvas": "#FDFBF9",
+    "cover": "#EDE9FE",
+    "text": "#3B384A",
+    "sectionAccents": [
+      "#C4B5FD",
+      "#F9A8D4",
+      "#BAE6FD",
+      "#A7F3D0"
+    ],
+    "charts": "Use chart colors for lines, points and labels; pastel colors for fills. Preserve actual data, dates and units."
+  }
+}
