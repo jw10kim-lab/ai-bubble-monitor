@@ -265,6 +265,35 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Easy readings follow the chart and use its last valid observations. */
+.reading{border-top:1px dashed #bdbdbd;padding-top:14px;margin-top:8px}
+.reading h4{display:inline;color:var(--ink);font:400 21px/1.42 var(--hand);margin:0;background:linear-gradient(transparent 60%,var(--sky) 60% 95%,transparent 95%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.metric[data-metric=vix] .reading h4{background:linear-gradient(transparent 60%,var(--yellow) 60% 95%,transparent 95%)}
+.reading p,.joint-reading p{margin:7px 0 0;font-size:15px;line-height:1.64;color:var(--text)}
+.read-why{margin-top:4px}
+.read-why>summary,.joint-reading>summary{font:400 20px/1.35 var(--hand);color:var(--ink);padding:9px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.read-why>summary::-webkit-details-marker,.joint-reading>summary::-webkit-details-marker{display:none}
+.read-why>summary:before,.joint-reading>summary:before{content:"+";display:grid;place-items:center;border:1.5px solid currentColor;width:20px;height:20px;flex:none;border-radius:48% 55% 50% 46%;font:400 19px/1 var(--hand);transform:rotate(-5deg)}
+.read-why[open]>summary:before,.joint-reading[open]>summary:before{content:"−";background:var(--sky)}
+.read-why>summary:hover:before,.joint-reading>summary:hover:before{background:var(--yellow)}
+.reading .read-example{margin:12px 0;padding:3px 0 3px 11px;border-left:4px solid var(--yellow);font-size:14px}
+.guide-sources{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;margin:12px 0}
+.metric .guide-sources a.source{margin:0}
+.read-technical{padding-bottom:6px;border-top:1px dotted var(--border)}
+.read-technical summary,.read-technical p.meta{color:var(--muted);font:400 13px/1.65 var(--body)}
+.read-technical summary{padding:10px 0 6px}
+.joint-reading{grid-column:1/-1;border-block:1px dashed #bdbdbd;padding:3px 10px;min-width:0}
+.joint-reading>summary{font-size:22px}
+.joint-reading p,.joint-reading .guide-sources{margin:5px 0 12px 31px;max-width:900px}
+.metrics:has(.read-why[open])>.metric:has(.reading){align-self:start}
+@media(max-width:840px){.metrics>.metric[data-metric=tga]:has(+.joint-reading){grid-column:1/-1}}
+@media(max-width:600px){
+ .joint-reading{padding:4px 2px}.joint-reading>summary{font-size:20px}
+ .joint-reading p,.joint-reading .guide-sources{margin-left:0}
+ .reading h4{font-size:20px}
+}
+
 </style></head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header>
@@ -323,7 +352,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
       </div>
     </div>
   </div>
-<div class="overview" aria-label="핵심 관측 지표"><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M6 9Q5 6 9 6l19 1q3 0 3 3l-1 21-24-1zM12 3v6m6-6v6m6-6v6M10 15l2 2 4-5m3 4h7M10 23l2 2 4-5m3 4h6"/></svg>시장 지표 확보</div><div class="value" id="coverage">—</div><div class="meta">관측치가 있는 지표 / 전체 지표</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 11l15-7 15 7v15l-15 7-15-8Z M3 11l15 7 15-7M18 18v15M10 8l15 7v7l3-2v-7L14 6M7 22l6 3"/></svg>공급망 최신 분기</div><div class="value" id="inventory-coverage">—</div><div class="meta" id="inventory-period">재고 사이클 좌표 확보 기업</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 12L18 3l15 9-30 .5ZM7 16l-.5 9m4-9v9m5-9v9m4-9v9m5-9-.4 9m4-9 .5 9M5 28l26-.5M2 32h32M18 8v.4"/></svg>SOFR − IORB</div><div class="value" id="spread">—</div><div class="meta">달러 담보 조달 압력</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M4 4l-1 26 30 1M7 24l6-8 6 5L31 7m-9 2 9-2 .5 10"/></svg>VIX</div><div class="value" id="vix">—</div><div class="meta">주식시장 변동성</div></div></div>
+<div class="overview" aria-label="핵심 관측 지표"><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M6 9Q5 6 9 6l19 1q3 0 3 3l-1 21-24-1zM12 3v6m6-6v6m6-6v6M10 15l2 2 4-5m3 4h7M10 23l2 2 4-5m3 4h6"/></svg>시장 지표 확보</div><div class="value" id="coverage">—</div><div class="meta">관측치가 있는 지표 / 전체 지표</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 11l15-7 15 7v15l-15 7-15-8Z M3 11l15 7 15-7M18 18v15M10 8l15 7v7l3-2v-7L14 6M7 22l6 3"/></svg>공급망 최신 분기</div><div class="value" id="inventory-coverage">—</div><div class="meta" id="inventory-period">재고 사이클 좌표 확보 기업</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 12L18 3l15 9-30 .5ZM7 16l-.5 9m4-9v9m5-9v9m4-9v9m5-9-.4 9m4-9 .5 9M5 28l26-.5M2 32h32M18 8v.4"/></svg>SOFR − IORB</div><div class="value" id="spread">—</div><div class="meta">달러를 하루 빌릴 때의 금리 차이</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M4 4l-1 26 30 1M7 24l6-8 6 5L31 7m-9 2 9-2 .5 10"/></svg>VIX</div><div class="value" id="vix">—</div><div class="meta">S&P 500의 30일 예상 변동성</div></div></div>
 <section id="metrics"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>01</span><h2>핵심 시장 지표</h2><p class="muted" id="chartperiod">관측 기간 및 출처는 지표별로 표시합니다.</p></div></div><div id="filters" class="filters"></div><div id="cards" class="metrics"></div><div id="creditcomparison"></div><div id="ramptokenomics"></div></section>
 <section id="supply"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>02</span><h2>AI 공급망 재고 사이클</h2><p class="muted">22개 기업의 재고·매출 증가율과 재고일수 · 최근 8분기 국면 지도 및 2020년 이후 기업별 추이</p></div></div><div id="memorycycle"></div></section>
 <section id="news"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>03</span><h2>주간 오버나잇 뉴스 브리핑</h2><p class="muted" id="weekperiod"></p></div><select id="weekselect" aria-label="주차 선택"></select></div><p class="muted" id="weekscope"></p><div class="newsgrid" id="newsgrid"></div></section>
@@ -618,7 +647,119 @@ function renderMemory(){
  play.onclick=()=>{if(state.playing){stopMemory();drawFrame();return}stopMemory();state.frame=0;state.playing=true;drawFrame();state.timer=setInterval(()=>{if(state.frame>=7){stopMemory();drawFrame();return}state.frame++;drawFrame()},1100)};
  drawFrame();
 }
-function render(){stopMemory();let metrics=data.metrics;let [start,end]=window3();document.getElementById('chartperiod').textContent='유동성 3개월 · Ramp 사용량 26주 · 토큰 단가 6개월/전체 · B200 30일 · CDS 40일';document.getElementById('asof').textContent=data.as_of||'—';document.getElementById('coverage').textContent=metrics.filter(m=>valid(m).length).length+' / '+metrics.length;const cs=data.memoryCycle?.companies||[];const latest=Math.max(...cs.flatMap(c=>c.rows.map(r=>quarterKey(r.date))));const eligible=cs.filter(c=>{const m=new Map(c.rows.map(r=>[quarterKey(r.date),r]));return [m.get(latest),m.get(latest-1)].every(r=>r&&Number.isFinite(r.inventoryYoy)&&Number.isFinite(r.revenueYoy))}).length;document.getElementById('inventory-coverage').textContent=cs.length?eligible+' / '+cs.length:'—';document.getElementById('inventory-period').textContent=Number.isFinite(latest)?qlabel(latest)+' · 점도표 좌표 확보 기업':'재고 사이클 좌표 확보 기업';document.getElementById('supply-asof').textContent='공급망 데이터 기준일 '+(data.memoryCycle?.as_of||'—');for(let id of ['spread','vix']){let m=metrics.find(x=>x.id===id),h=m?valid(m):[];document.getElementById(id).textContent=h.length?fmt(h.at(-1)[1],m)+' '+m.unit:'—'}let fs=document.getElementById('filters');fs.replaceChildren();for(let f of ['전체',...new Set(metrics.map(m=>m.group))]){let b=add(fs,'button',f===filter?'active':'',f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{filter=f;render()}}renderCredit(start,end);let cards=document.getElementById('cards');cards.replaceChildren();for(let m of metrics.filter(x=>!['orcl','crwv'].includes(x.id)&&(filter==='전체'||x.group===filter))){let h=valid(m),last=h.at(-1),p=add(cards,'article','metric');p.dataset.metric=m.id;let top=add(p,'div','metric-top');add(top,'span','eyebrow',m.group);add(top,'span',last?'status ok':'status',last?'관측치 확보':'미수집');add(p,'h3','',m.name);let val=add(p,'div','value',last?fmt(last[1],m):'—');if(last)add(val,'span','unit',m.unit);add(p,'div','meta',last?'관측일 '+last[0]+' · '+m.frequency:m.frequency+' · 수치 미확보');if(h.length>1){let delta=last[1]-h.at(-2)[1];add(p,'div','change','직전 관측 대비 '+(delta>0?'+':'')+fmt(delta,m)+' '+m.unit)}let [ms,me]=metricWindow(m);spark(p,h.filter(x=>Date.parse(x[0])>=ms&&Date.parse(x[0])<=me),m);add(p,'div','meta',m.note);link(p,m.source,m.url);for(let u of (m.historySources||[]).filter(u=>u!==m.url))link(p,'과거 관측값 참고 출처',u)}try{renderRamp()}catch(e){console.error('Ramp rendering error',e);const root=document.getElementById('ramptokenomics');root.replaceChildren();add(root,'p','muted','Ramp 차트를 표시하지 못했습니다. 원본 데이터는 별도 확인해 주세요.');link(root,'Ramp 원본','https://ramp.com/data/ai-index')}try{renderMemory()}catch(e){console.error('Memory cycle rendering error',e);const root=document.getElementById('memorycycle');root.replaceChildren();add(root,'p','muted','메모리 사이클 차트를 표시하지 못했습니다.')}renderWeek();renderPolicy()}let selectedWeek='';function renderWeek(){let weeks=Array.isArray(data.weeklyBriefings)?data.weeklyBriefings:[],sel=document.getElementById('weekselect');sel.replaceChildren();for(let w of weeks){let o=add(sel,'option','',w.period);o.value=w.id}let w=weeks.find(x=>x.id===selectedWeek)||weeks[0];if(w){selectedWeek=w.id;sel.value=w.id}sel.disabled=!weeks.length;document.getElementById('weekperiod').textContent=w?.period||'등록된 주차 없음';document.getElementById('weekscope').textContent=w?.scope||'';let ng=document.getElementById('newsgrid');ng.replaceChildren();let items=w?.news||data.news||[];for(let i=0;i<items.length;i++){let n=items[i],p=add(ng,'article','panel news');add(p,'div','newsnum','NEWS / '+String(i+1).padStart(2,'0'));add(p,'h3','',n.title);add(p,'p','muted',n.summary);add(p,'p','muted',n.date||'');link(p,n.source||'원문',n.url)}if(!items.length)add(ng,'p','muted','검증된 뉴스가 아직 없습니다.');}
+// Plain-language readings use the same dated series as each chart.
+const readingGuides = {
+  spread: {
+    question: '달러를 하루 빌릴 때 웃돈이 붙었나요?',
+    why: [
+      'SOFR는 미국 국채를 담보로 하루 동안 달러를 빌릴 때 내는 금리예요. IORB는 은행이 연준에 돈을 맡기고 받는 이자율이에요.',
+      '은행은 돈을 연준에 둬도 이자를 받아요. 당장 결제에 쓸 현금이 빠듯할수록 돈을 빌려줄 때 더 높은 이자를 원해요. 현금을 빌리려는 곳이 몰려도 SOFR가 오를 수 있어요.',
+      '양수(+)면 연준 예치금리보다 비싸고, 0이면 같고, 음수(−)면 더 싸요. 분기 말이나 세금 납부일에도 일시적으로 오를 수 있어요. 금리 차가 평소보다 커진 채 며칠씩 이어지는지 보세요.'
+    ],
+    example: '계산 예시  ·  연 4.18%에서 연 4.15%를 빼면 +0.03%p예요. 1bp가 0.01%p이므로 +3bp가 됩니다.',
+    refs: [
+      ['뉴욕 연은 · SOFR','https://www.newyorkfed.org/markets/reference-rates/sofr'],
+      ['연준 · 금리 차의 의미','https://www.federalreserve.gov/econres/notes/feds-notes/market-based-indicators-on-the-road-to-ample-reserves-20250131.html'],
+      ['FRED · IORB','https://fred.stlouisfed.org/series/IORB']
+    ]
+  },
+  vix: {
+    question: '미국 주가가 얼마나 흔들릴까요?',
+    why: [
+      'VIX는 S&P 500 옵션 가격에 담긴 향후 30일의 예상 변동성을 1년 기준으로 표시한 수치예요.',
+      '주가가 크게 떨어질 때 손실을 줄여 주는 옵션은 보험과 비슷해요. 큰 움직임에 대비하려는 사람이 늘어 옵션이 비싸지면 VIX도 오를 수 있어요.',
+      'VIX가 높을수록 시장은 큰 움직임을 예상해요. 낮아지면 예상 변동폭이 줄었다는 뜻이에요. 오를지 내릴지는 알 수 없어요.'
+    ],
+    example: '계산 방법  ·  VIX에 √(30 ÷ 365)를 곱해 30일 기준으로 환산해요. ±는 예상 변동폭을 가늠하는 값(표준편차)으로, 실제 주가는 이 범위를 벗어날 수 있어요.',
+    refs: [['Cboe · VIX의 의미','https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ/']]
+  },
+  tga: {
+    question: '미국 정부 통장에 돈이 쌓였나요?',
+    why: [
+      'TGA는 미국 정부가 연준에 둔 통장이에요. 기업이 세금을 내면 은행에서 정부 통장으로 돈이 옮겨가고, 정부가 공사 대금을 지급하면 돈이 다시 은행으로 돌아와요.',
+      '다른 조건이 같다면 TGA 잔고가 늘 때는 은행이 쓸 수 있는 돈이 줄고, 잔고가 줄 때는 늘어요. 국채를 산 자금의 출처나 연준의 조치에 따라 실제 변화는 달라질 수 있어요.',
+      '이 차트는 수요일에 끝나는 한 주의 평균이에요. 주 후반에 큰돈이 들어오면 주간 평균은 내려가도 수요일 잔액은 올라갈 수 있어요.'
+    ],
+    example: '실제 사례  ·  2026년 12월 9일과 16일을 비교하면 주간 평균은 약 178억 달러 줄었지만, 두 수요일의 잔액은 약 1,014억 달러 늘었어요.',
+    refs: [
+      ['연준 · 정부 지출과 은행 자금','https://www.federalreserve.gov/monetarypolicy/bst_frliabilities.htm'],
+      ['FRED · 수요일 잔액','https://fred.stlouisfed.org/series/WDTGAL']
+    ]
+  }
+};
+function shortReading(id,rows){
+  const last=rows.at(-1), prior=rows.at(-2);
+  if(!last)return '아직 확인된 값이 없어요. 아래에서 지표의 뜻을 볼 수 있어요.';
+  const value=last[1];
+  if(id==='spread'){
+    const gap=Number((Math.abs(value)/100).toFixed(6));
+    if(!value)return '국채를 맡기고 하루 빌리는 금리와 은행이 연준에 돈을 맡길 때 받는 금리가 같아요.';
+    const diff=gap<.01?'0.01%p 미만만큼':gap.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:6})+'%p';
+    return '국채를 맡기고 하루 빌리는 금리가 은행이 연준에 돈을 맡기고 받는 금리보다 '+diff+(value>0?' 높아요. 양수라고 해서 꼭 현금이 부족한 건 아니에요.':' 낮아요. 상대적으로 달러를 저렴하게 빌릴 수 있어요.');
+  }
+  if(id==='vix'){
+    if(value<0)return '관측값을 확인해야 해요. 아래에서 VIX의 뜻을 볼 수 있어요.';
+    const move=(value*Math.sqrt(30/365)).toFixed(1);
+    return '옵션 가격으로 본 S&P 500의 향후 30일 예상 변동폭은 약 ±'+move+'%예요. 상승과 하락 모두 가능해요.';
+  }
+  if(id==='tga'){
+    // WTREGEN is in billions of dollars on this dashboard. $1bn = 10억 달러.
+    const amount=n=>(Math.abs(n)*10).toLocaleString('ko-KR',{maximumFractionDigits:0});
+    const level='주간 평균 잔고는 약 '+amount(value)+'억 달러예요.';
+    if(!prior||Date.parse(last[0])-Date.parse(prior[0])!==7*86400000)return level+' 앞 주의 자료가 없어 주간 비교는 생략했어요.';
+    const delta=value-prior[1];
+    if(!delta)return level+' 전주와 같아요.';
+    const change=Math.abs(delta)<.1?'1억 달러 미만':('약 '+amount(delta)+'억 달러');
+    return '주간 평균이 전주보다 '+change+(delta>0?' 늘었어요. 다른 조건이 같다면 은행이 쓸 수 있는 돈은 줄어요.':' 줄었어요. 다른 조건이 같다면 은행이 쓸 수 있는 돈은 늘어요.');
+  }
+}
+function addReading(card,m,rows){
+  const guide=readingGuides[m.id];
+  if(!guide){add(card,'div','meta',m.note);return}
+  const box=add(card,'div','reading');
+  add(box,'h4','',guide.question);
+  add(box,'p','',shortReading(m.id,rows));
+  const why=add(box,'details','read-why');
+  const title=add(why,'summary','','왜 그런가요?');
+  title.setAttribute('aria-label',m.name+' · 왜 그런가요?');
+  for(const line of guide.why)add(why,'p','',line);
+  add(why,'p','read-example',guide.example);
+  const links=add(why,'div','guide-sources');
+  for(const ref of guide.refs)link(links,...ref);
+  if(m.note){
+    const notes=add(why,'details','read-technical');
+    add(notes,'summary','','자료 수집 기록');
+    add(notes,'p','meta',m.note);
+  }
+}
+function displayMetric(value,m){
+  return (m.id==='spread'&&value>0?'+':'')+fmt(value,m);
+}
+
+function addJointReading(cards){
+  const lastCard=cards.querySelector('[data-metric="tga"]');
+  if(!lastCard||!cards.querySelector('[data-metric="spread"]')||!cards.querySelector('[data-metric="vix"]'))return;
+  const joint=el('details','joint-reading');
+  add(joint,'summary','','세 지표를 함께 보면 AI 투자에 대해 무엇을 알 수 있나요?');
+  add(joint,'p','','미국 정부 통장(TGA)에 돈이 빠르게 쌓이면 은행이 쓸 수 있는 돈이 줄 수 있어요. 이때 SOFR와 IORB의 차이도 양수로 커진 채 이어지면 실제로 달러를 빌리는 부담이 커졌는지 살펴보세요.');
+  add(joint,'p','','VIX까지 오르면 주식시장도 큰 움직임에 대비한다는 뜻이에요. 반대로 VIX만 올랐다면 기업 실적이나 정책 발표를 앞둔 불확실성 때문일 수도 있어요.');
+  add(joint,'p','','데이터센터를 짓는 기업은 큰돈을 빌리기도 해요. 그래서 오라클·코어위브의 채무 불이행에 대비하는 보험료(CDS)도 오르는지, 기업들이 실제로 쓰는 AI 토큰은 계속 늘어나는지 함께 확인해요.');
+  if(filter==='전체'){
+    const links=add(joint,'div','guide-sources');
+    add(links,'a','source','기업별 CDS 비교 ↓').href='#creditcomparison';
+    add(links,'a','source','Ramp 토큰 사용량 ↓').href='#ramptokenomics';
+  }
+  lastCard.after(joint);
+}
+
+function render(){stopMemory();let metrics=data.metrics;let [start,end]=window3();document.getElementById('chartperiod').textContent='유동성 3개월 · Ramp 사용량 26주 · 토큰 단가 6개월/전체 · B200 30일 · CDS 40일';document.getElementById('asof').textContent=data.as_of||'—';document.getElementById('coverage').textContent=metrics.filter(m=>valid(m).length).length+' / '+metrics.length;const cs=data.memoryCycle?.companies||[];const latest=Math.max(...cs.flatMap(c=>c.rows.map(r=>quarterKey(r.date))));const eligible=cs.filter(c=>{const m=new Map(c.rows.map(r=>[quarterKey(r.date),r]));return [m.get(latest),m.get(latest-1)].every(r=>r&&Number.isFinite(r.inventoryYoy)&&Number.isFinite(r.revenueYoy))}).length;document.getElementById('inventory-coverage').textContent=cs.length?eligible+' / '+cs.length:'—';document.getElementById('inventory-period').textContent=Number.isFinite(latest)?qlabel(latest)+' · 점도표 좌표 확보 기업':'재고 사이클 좌표 확보 기업';document.getElementById('supply-asof').textContent='공급망 데이터 기준일 '+(data.memoryCycle?.as_of||'—');for(let id of ['spread','vix']){let m=metrics.find(x=>x.id===id),h=m?valid(m):[];document.getElementById(id).textContent=h.length?displayMetric(h.at(-1)[1],m)+' '+m.unit:'—'}let fs=document.getElementById('filters');fs.replaceChildren();for(let f of ['전체',...new Set(metrics.map(m=>m.group))]){let b=add(fs,'button',f===filter?'active':'',f);b.setAttribute('aria-pressed',String(f===filter));b.onclick=()=>{filter=f;render()}}renderCredit(start,end);let cards=document.getElementById('cards');cards.replaceChildren();for(let m of metrics.filter(x=>!['orcl','crwv'].includes(x.id)&&(filter==='전체'||x.group===filter))){let h=valid(m),last=h.at(-1),p=add(cards,'article','metric');p.dataset.metric=m.id;let top=add(p,'div','metric-top');add(top,'span','eyebrow',m.group);add(top,'span',last?'status ok':'status',last?'관측치 확보':'미수집');add(p,'h3','',m.name);
+let val=add(p,'div','value',last?displayMetric(last[1],m):'—');if(last)add(val,'span','unit',m.unit);
+const dateLabel=m.id==='tga'?'주간 평균 · '+last?.[0]+' 종료 주간':'관측일 '+last?.[0]+' · '+m.frequency;
+add(p,'div','meta',last?dateLabel:m.frequency+' · 수치 미확보');if(h.length>1){let delta=last[1]-h.at(-2)[1];add(p,'div','change','직전 관측 대비 '+(delta>0?'+':'')+fmt(delta,m)+' '+m.unit)}let [ms,me]=metricWindow(m);spark(p,h.filter(x=>Date.parse(x[0])>=ms&&Date.parse(x[0])<=me),m);
+addReading(p,m,h);
+link(p,m.source,m.url);for(let u of (m.historySources||[]).filter(u=>u!==m.url))link(p,'과거 관측값 참고 출처',u)}
+addJointReading(cards);
+try{renderRamp()}catch(e){console.error('Ramp rendering error',e);const root=document.getElementById('ramptokenomics');root.replaceChildren();add(root,'p','muted','Ramp 차트를 표시하지 못했습니다. 원본 데이터는 별도 확인해 주세요.');link(root,'Ramp 원본','https://ramp.com/data/ai-index')}try{renderMemory()}catch(e){console.error('Memory cycle rendering error',e);const root=document.getElementById('memorycycle');root.replaceChildren();add(root,'p','muted','메모리 사이클 차트를 표시하지 못했습니다.')}renderWeek();renderPolicy()}let selectedWeek='';function renderWeek(){let weeks=Array.isArray(data.weeklyBriefings)?data.weeklyBriefings:[],sel=document.getElementById('weekselect');sel.replaceChildren();for(let w of weeks){let o=add(sel,'option','',w.period);o.value=w.id}let w=weeks.find(x=>x.id===selectedWeek)||weeks[0];if(w){selectedWeek=w.id;sel.value=w.id}sel.disabled=!weeks.length;document.getElementById('weekperiod').textContent=w?.period||'등록된 주차 없음';document.getElementById('weekscope').textContent=w?.scope||'';let ng=document.getElementById('newsgrid');ng.replaceChildren();let items=w?.news||data.news||[];for(let i=0;i<items.length;i++){let n=items[i],p=add(ng,'article','panel news');add(p,'div','newsnum','NEWS / '+String(i+1).padStart(2,'0'));add(p,'h3','',n.title);add(p,'p','muted',n.summary);add(p,'p','muted',n.date||'');link(p,n.source||'원문',n.url)}if(!items.length)add(ng,'p','muted','검증된 뉴스가 아직 없습니다.');}
 // Policy statements are independent of the archived overnight-news week selector.
 let policyStance='전체',policyGroup='전체';
 function renderPolicy(){
