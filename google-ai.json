@@ -2,6 +2,31 @@
   "schema": 1,
   "releases": [
     {
+      "published": "2026-12-08",
+      "source": "Google Cloud 블로그",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "출시 후 첫 온전한 4일",
+          "title": "출시 초기 누적 토큰 처리량",
+          "scope": "Google Cloud · Gemini 4 Neon",
+          "basis": "Gemini 3 Pro 출시 후 첫 온전한 4일",
+          "multiple": 2.8,
+          "extra": "도구를 활성화한 요청 80%"
+        },
+        {
+          "metric": "tokens",
+          "period": "출시 후 첫 온전한 4일",
+          "title": "출시 초기 누적 토큰 처리량",
+          "scope": "Google Cloud · Gemini 4 Hydrogen",
+          "basis": "Gemini 3 Pro 출시 후 첫 온전한 4일",
+          "multiple": 2.37,
+          "extra": "도구를 활성화한 요청 75%"
+        }
+      ]
+    },
+    {
       "published": "2026-10-28",
       "source": "Alphabet 3분기 실적",
       "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
