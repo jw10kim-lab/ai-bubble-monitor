@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "published": "2026-12-01",
+      "source": "Amazon · AWS re:Invent",
+      "url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs",
+      "observations": [
+        {
+          "metric": "spend",
+          "period": "2026년 11월",
+          "scope": "전체 고객",
+          "basis": "2026년 연초",
+          "multiple": 10,
+          "qualifier": "gt"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 10월",
+          "scope": "활성 고객",
+          "basis": "전년 동월",
+          "level": "30만 초과",
+          "multiple": 2.5,
+          "qualifier": "gt"
+        }
+      ]
+    },
+    {
+      "published": "2026-10-29",
+      "source": "Amazon 3분기 실적",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+      "observations": [
+        {
+          "metric": "spend",
+          "period": "2026년 3분기",
+          "scope": "포춘 500 기업",
+          "basis": "전년 동기",
+          "multiple": 7,
+          "qualifier": "near"
+        },
+        {
+          "metric": "tokens",
+          "period": "2026년 3분기",
+          "scope": "전체 고객",
+          "basis": "전년 동기",
+          "multiple": 17,
+          "qualifier": "near"
+        }
+      ]
+    },
+    {
+      "published": "2026-07-30",
+      "source": "Amazon 2분기 실적",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/",
+      "observations": [
+        {
+          "metric": "spend",
+          "period": "2026년 2분기",
+          "scope": "전체 고객",
+          "basis": "직전까지 모든 분기 합계",
+          "statement": "이전 누계 초과"
+        }
+      ]
+    },
+    {
+      "published": "2026-04-29",
+      "source": "Amazon 1분기 실적",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "observations": [
+        {
+          "metric": "spend",
+          "period": "2026년 1분기",
+          "scope": "전체 고객",
+          "basis": "전 분기",
+          "growthPct": 170
+        },
+        {
+          "metric": "tokens",
+          "period": "2026년 1분기",
+          "scope": "전체 고객",
+          "basis": "2025년까지 모든 연도 합계",
+          "statement": "이전 누계 초과"
+        }
+      ]
+    }
+  ]
+}
