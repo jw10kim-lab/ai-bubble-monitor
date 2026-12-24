@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-24",
   "metrics": [
     {
       "id": "spread",
@@ -7,9 +7,9 @@
       "name": "SOFR − IORB",
       "unit": "bp",
       "frequency": "일간",
-      "source": "FRED · SOFR/IORB (일부 YCharts 재인용)",
+      "source": "FRED · SOFR / IORB",
       "url": "https://fred.stlouisfed.org/series/SOFR",
-      "note": "SOFR−IORB(bp), 동일 관측일 SOFR FRED 원자료와 연준 IORB 시행 공지 대조. 2026-09-08~12-09 전체 재계산(9/17 이전 3.65%, 9/17~12/09 3.90%; 12/10부터 4.15%). 미공개/휴일은 공란. 12/10 SOFR 미발표. 양(+)의 지속은 조달 압력의 단서이나 월말 수급 고려. | 12/10~16 공개 SOFR와 12/10 시행 IORB 4.15% 대조 갱신. 3개월 전체 재대조용 CSV 접근 실패로 기존 12/09 이전 확인값 유지.",
+      "note": "FRED SOFR와 IORB의 같은 날짜 관측값을 대조해 차이를 bp로 환산했습니다. 12월 22일은 4.17%에서 4.15%를 뺀 +2bp입니다. SOFR 미발표일은 비워 두었습니다.",
       "history": [
         [
           "2026-08-25",
@@ -334,15 +334,32 @@
         [
           "2026-12-16",
           3
+        ],
+        [
+          "2026-12-17",
+          2
+        ],
+        [
+          "2026-12-18",
+          3
+        ],
+        [
+          "2026-12-21",
+          2
+        ],
+        [
+          "2026-12-22",
+          2
         ]
       ],
       "decimals": 0,
       "historySources": [
+        "https://fred.stlouisfed.org/data/SOFR",
+        "https://fred.stlouisfed.org/data/IORB",
         "https://fred.stlouisfed.org/series/IORB",
         "https://ycharts.com/indicators/sofr",
         "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a1.htm",
         "https://fred.stlouisfed.org/series/SOFR",
-        "https://fred.stlouisfed.org/data/SOFR",
         "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a1.htm",
         "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm",
         "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm?v=2"
@@ -355,9 +372,9 @@
       "name": "CBOE VIX",
       "unit": "pt",
       "frequency": "일간",
-      "source": "FRED · CBOE",
-      "url": "https://fred.stlouisfed.org/data/VIXCLS",
-      "note": "CBOE VIX 종가 FRED 12/17 공개분: 12/16 23.77. 12/10 26.23 원자료 재확인.",
+      "source": "Cboe · FRED VIXCLS",
+      "url": "https://www.cboe.com/tradable-products/vix",
+      "note": "12월 22일까지는 FRED VIXCLS에서 종가를 확인했고 12월 23일은 Cboe에서 15.68로 확인했습니다. 11월 26·27·30일 값은 FRED 최신 자료를 반영했습니다.",
       "history": [
         [
           "2026-08-25",
@@ -628,12 +645,16 @@
           28.29
         ],
         [
+          "2026-11-26",
+          26.8
+        ],
+        [
           "2026-11-27",
-          23.81
+          23.76
         ],
         [
           "2026-11-30",
-          21.96
+          21.85
         ],
         [
           "2026-12-01",
@@ -682,10 +703,31 @@
         [
           "2026-12-16",
           23.77
+        ],
+        [
+          "2026-12-17",
+          20.38
+        ],
+        [
+          "2026-12-18",
+          17.39
+        ],
+        [
+          "2026-12-21",
+          17
+        ],
+        [
+          "2026-12-22",
+          17.35
+        ],
+        [
+          "2026-12-23",
+          15.68
         ]
       ],
       "decimals": 2,
       "historySources": [
+        "https://fred.stlouisfed.org/data/VIXCLS",
         "https://fred.stlouisfed.org/series/VIXCLS",
         "https://www.reuters.com/business/wall-st-futures-drop-nvidia-warning-hawkish-fed-sap-sentiment-2026-12-10/"
       ]
@@ -698,7 +740,7 @@
       "frequency": "주간",
       "source": "FRED · WTREGEN",
       "url": "https://fred.stlouisfed.org/data/WTREGEN",
-      "note": "FRED WTREGEN 주간 평균, 백만 달러를 십억 달러로 환산. 12/16 종료 주간 849.676B.",
+      "note": "FRED WTREGEN 주간 평균을 십억 달러로 환산했습니다. 12월 16일 종료 주간 평균은 849.676입니다. 12월 23일 종료 주간 값은 아직 공개되지 않았습니다. 다음 발표 예정일은 미국 현지 12월 28일입니다.",
       "history": [
         [
           "2026-08-26",
@@ -978,24 +1020,8 @@
       "frequency": "일간",
       "source": "Open-Sourced Rates Observatory · SEC/DTCC public tape",
       "url": "https://irates.today/name/oracle.html",
-      "note": "irates.today/DTCC 공개 5년 거래 원본 최신 40행(10/22~12/17) 재대조. 12/04 391.5bp 이후 5년 실측 없음; 공란 유지. 호가나 다른 만기와 혼합하지 않음.",
+      "note": "10월 28일~12월 23일 공개 거래기록 40개 중 5년물 관측일은 15일입니다. 마지막 거래는 12월 4일 391.5bp로, 이후 5년물 가격을 확인할 수 없습니다. 다른 만기 거래는 제외했습니다.",
       "history": [
-        [
-          "2026-10-22",
-          314
-        ],
-        [
-          "2026-10-23",
-          null
-        ],
-        [
-          "2026-10-26",
-          null
-        ],
-        [
-          "2026-10-27",
-          null
-        ],
         [
           "2026-10-28",
           276
@@ -1139,6 +1165,22 @@
         [
           "2026-12-17",
           null
+        ],
+        [
+          "2026-12-18",
+          null
+        ],
+        [
+          "2026-12-21",
+          null
+        ],
+        [
+          "2026-12-22",
+          null
+        ],
+        [
+          "2026-12-23",
+          null
         ]
       ],
       "decimals": 1,
@@ -1155,24 +1197,8 @@
       "frequency": "일간",
       "source": "Open-Sourced Rates Observatory · SEC/DTCC public tape",
       "url": "https://irates.today/name/coreweave.html",
-      "note": "irates.today/DTCC 공개 5년 거래 원본 최신 40행(10/21~12/16) 재대조. upfront 거래의 환산 스프레드. 12/10 이전 저장 20.5bp는 최신 원본 1185.1bp로 정정(12/07~08도 원본 개정값 반영). 12/16 1297.4bp(5건). 정정 원인 미공개; 대표 호가 아님.",
+      "note": "10월 27일~12월 22일 공개 거래기록 40개 중 5년물 관측일은 22일입니다. 12월 22일 1,103.8bp는 선급금 기준 단일 거래의 환산값입니다. 원자료에 따라 11월 13일은 공란으로, 12월 10일은 1,202.7bp로 정정했습니다.",
       "history": [
-        [
-          "2026-10-21",
-          null
-        ],
-        [
-          "2026-10-22",
-          1148.9
-        ],
-        [
-          "2026-10-23",
-          1137.3
-        ],
-        [
-          "2026-10-26",
-          null
-        ],
         [
           "2026-10-27",
           1010.8
@@ -1227,7 +1253,7 @@
         ],
         [
           "2026-11-13",
-          976.4
+          null
         ],
         [
           "2026-11-16",
@@ -1299,7 +1325,7 @@
         ],
         [
           "2026-12-10",
-          1185.1
+          1202.7
         ],
         [
           "2026-12-11",
@@ -1316,6 +1342,22 @@
         [
           "2026-12-16",
           1297.4
+        ],
+        [
+          "2026-12-17",
+          null
+        ],
+        [
+          "2026-12-18",
+          1160.5
+        ],
+        [
+          "2026-12-21",
+          1135.8
+        ],
+        [
+          "2026-12-22",
+          1103.8
         ]
       ],
       "decimals": 1,
@@ -1327,49 +1369,127 @@
   ],
   "news": [
     {
-      "date": "2026-12-17",
-      "source": "Micron IR",
-      "title": "Micron 매출 신기록, 다음 분기 성장률은 둔화",
-      "summary": "FY27 Q1 매출 636.13억 달러, Q2 가이던스 680억 달러(±15억 달러)로 직전 분기 대비 약 6.9% 증가 전망. 12/17 16:01 ET 발표.",
-      "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter"
+      "title": "스페이스X, 내년 엔비디아 칩 2,500억 달러어치 구매 전망",
+      "summary": "뉴욕타임스가 소식통 한 명을 인용해 전한 예상액이다. 스페이스X는 엔비디아 칩 약 200만 개를 쓰며 외부에도 연산 자원을 빌려준다. 구매 전망을 확정 주문이나 자체 AI 수요로 전부 계산하면 수요를 과대평가할 수 있다.",
+      "date": "2026-12-24",
+      "url": "https://www.yna.co.kr/view/AKR20261224008200009",
+      "source": "연합뉴스 · NYT 인용 (06:20 한국시간)"
     },
     {
-      "date": "2026-12-17",
-      "source": "Reuters",
-      "title": "미 기술주 반등, 나스닥 4.14% 상승",
-      "summary": "반도체주 중심 반등으로 나스닥 4.14%, S&P 500 3.19% 상승. 실적 발표 전후 신용·수익화 위험은 별도 확인 필요.",
-      "url": "https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/"
+      "title": "트렌드포스, 2027년 AI 서버 출하 증가율 전망을 28~29%로 하향",
+      "summary": "미국의 원격 연산 자원 접근 규제와 주요 부품 공급 불균형을 반영했다. 2028년 증가율은 약 8%로 전망했다. 칩 구매 계획이 실제 서버 출하로 이어지는 시점은 공급 여건에 따라 늦춰질 수 있다.",
+      "date": "2026-12-23",
+      "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+      "source": "TrendForce"
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-23",
+      "title": "미국 11월 물가 발표 후 내년 추가 금리 인상에 무게",
       "source": "Reuters",
-      "title": "연준 인사들, 물가 안정에는 동의하나 추가 인상 폭은 이견",
-      "summary": "Hammack은 추가 인상을 지지하고 Goolsbee는 AI 데이터센터의 수요발 물가 압력을 우려했다. Bowman은 최근 긴축 효과 확인을 강조했다.",
-      "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      "url": "https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23/",
+      "summary": "11월 개인소비지출(PCE) 물가지수는 전년 대비 3.8% 올랐다. 금리 선물시장은 내년 추가 인상 가능성을 반영했다. 장비 대금을 빌려 마련한 사업자는 GPU 임대료가 내려가면 이자 부담이 더 커진다."
     },
     {
-      "date": "2026-12-16",
-      "source": "Reuters",
-      "title": "OpenAI 추가 신용 확보 과정에서 은행의 신중론",
-      "summary": "관계자 보도에 따르면 추가 신용 확보에 일부 은행이 저항하고 있다. 계약 수요와 자금조달 능력을 구분할 필요.",
-      "url": "https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/"
+      "title": "기존 GPU도 코드 개선으로 같은 요청을 더 적은 장비로 처리",
+      "summary": "오픈AI는 GPT-Ada가 GPU 연산 코드와 실행 순서를 바꾼 Kimi K3.1 Pro 시험에서 목표 생성 속도에 따라 같은 트래픽에 필요한 하드웨어 비용이 1억 달러에서 최저 2,800만 달러까지 낮아질 수 있다고 추산했다. 특정 시험의 최대 절감 사례다.",
+      "date": "2026-12-21",
+      "url": "https://openai.com/index/voyager/",
+      "source": "OpenAI · Voyager"
     },
     {
-      "date": "2026-12-16",
-      "source": "Reuters",
-      "title": "Micron·Apple 미국산 메모리 협력 확대",
-      "summary": "미국 생산 메모리 공급 협력 규모 85억 달러로 보도됐다.",
-      "url": "https://www.reuters.com/business/retail-consumer/micron-apple-sign-85-billion-deal-us-made-memory-chips-2026-12-16/"
+      "title": "AI가 코드를 바꾸자 AMD의 비용 대비 성능이 GB300 공개 구현의 2.09배",
+      "summary": "GPT-Ada가 최적화한 MI355X가 Kimi K3.1 Pro에서 사용자당 초당 571토큰 조건으로 기록한 총소유비용 대비 성능이다. 비교 대상은 기존에 공개된 최고 GB300 NVL72 구현으로, 양쪽을 같은 방식으로 최적화했을 때의 격차는 알 수 없다.",
+      "date": "2026-12-21",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada",
+      "source": "SemiAnalysis · InferenceX 사전 공개 시험"
     },
     {
-      "date": "2026-12-15",
-      "source": "Reuters",
-      "title": "Oracle 클라우드 성장과 자금조달 계획에 주가 반등",
-      "summary": "2분기 신규 클라우드 계약 420억 달러 보도. 데이터센터 조기 완공과 자금 계획이 투자 심리를 개선했지만 CDS는 신규 5년 거래 미확보.",
-      "url": "https://www.reuters.com/business/oracle-rises-cloud-growth-eases-funding-worries-ai-fears-linger-2026-12-15/"
+      "date": "2026-12-21",
+      "title": "기존 GB300도 최적화하면 신형 칩과의 비용 경쟁이 가능하다",
+      "summary": "Kimi K3.1 Pro에서 GPT-Ada로 최적화한 GB300 NVL72는 사용자당 초당 500토큰 조건에서 공개된 최고 Vera Rubin NVL72 구현보다 총비용 대비 성능이 2.10배였다. 같은 기술이 다른 칩으로 옮기기 쉽게 만들면서 기존 장비의 교체 시점도 늦출 수 있다.",
+      "url": "https://inferencex.semianalysis.com/news",
+      "source": "SemiAnalysis · InferenceX 사전 공개 시험"
+    },
+    {
+      "title": "새 칩으로 옮긴 AI 연산 코드, 28시간 만에 이론 성능의 97% 도달",
+      "summary": "오픈AI와 에치드는 학습 데이터에 없던 칩의 설계 문서를 바탕으로 Kimi K3의 특정 연산 코드를 최적화했다. 새로운 칩으로 코드를 옮기는 부담이 줄어들 가능성을 보였다. 97%는 연산·메모리 한계로 추산한 단일 커널의 성능 상한 기준이다.",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "source": "OpenAI · Etched"
+    },
+    {
+      "title": "AWS, GPU 구성 선택에 출력 토큰당 비용 상한 도입",
+      "summary": "세이지메이커에서 지연 시간과 처리량, 비용 한도를 지정해 조건에 맞는 GPU 구성을 찾을 수 있다. 소형 Qwen3-0.6B에 입력 128·출력 64토큰, 동시 요청 8건을 적용한 예시에서는 출력 100만 토큰당 0.30~0.33달러였다. 대형 모델의 일반 요금과는 차이가 있다.",
+      "date": "2026-12-18",
+      "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "source": "AWS Machine Learning Blog"
     }
   ],
   "weeklyBriefings": [
+    {
+      "id": "2026-W52",
+      "period": "2026-12-18 ~ 2026-12-24",
+      "as_of": "2026-12-24",
+      "scope": "크리스마스 주간 조기 발행 · 12월 24일 07시(한국) 마감. 연합뉴스와 미국 물가 보도 외 야간 게시 시각 미확인 자료는 주간 보완 기사입니다. Ramp 12/18, B300 12/22, VIX 12/23 기준입니다. CoreWeave 12/10 거래값은 1,202.7bp로 개정됐습니다. 공급망 22개사 중 12월 종료 분기는 Micron만 확인했습니다.",
+      "news": [
+        {
+          "title": "스페이스X, 내년 엔비디아 칩 2,500억 달러어치 구매 전망",
+          "summary": "뉴욕타임스가 소식통 한 명을 인용해 전한 예상액이다. 스페이스X는 엔비디아 칩 약 200만 개를 쓰며 외부에도 연산 자원을 빌려준다. 구매 전망을 확정 주문이나 자체 AI 수요로 전부 계산하면 수요를 과대평가할 수 있다.",
+          "date": "2026-12-24",
+          "url": "https://www.yna.co.kr/view/AKR20261224008200009",
+          "source": "연합뉴스 · NYT 인용 (06:20 한국시간)"
+        },
+        {
+          "title": "트렌드포스, 2027년 AI 서버 출하 증가율 전망을 28~29%로 하향",
+          "summary": "미국의 원격 연산 자원 접근 규제와 주요 부품 공급 불균형을 반영했다. 2028년 증가율은 약 8%로 전망했다. 칩 구매 계획이 실제 서버 출하로 이어지는 시점은 공급 여건에 따라 늦춰질 수 있다.",
+          "date": "2026-12-23",
+          "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+          "source": "TrendForce"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "미국 11월 물가 발표 후 내년 추가 금리 인상에 무게",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23/",
+          "summary": "11월 개인소비지출(PCE) 물가지수는 전년 대비 3.8% 올랐다. 금리 선물시장은 내년 추가 인상 가능성을 반영했다. 장비 대금을 빌려 마련한 사업자는 GPU 임대료가 내려가면 이자 부담이 더 커진다."
+        },
+        {
+          "title": "기존 GPU도 코드 개선으로 같은 요청을 더 적은 장비로 처리",
+          "summary": "오픈AI는 GPT-Ada가 GPU 연산 코드와 실행 순서를 바꾼 Kimi K3.1 Pro 시험에서 목표 생성 속도에 따라 같은 트래픽에 필요한 하드웨어 비용이 1억 달러에서 최저 2,800만 달러까지 낮아질 수 있다고 추산했다. 특정 시험의 최대 절감 사례다.",
+          "date": "2026-12-21",
+          "url": "https://openai.com/index/voyager/",
+          "source": "OpenAI · Voyager"
+        },
+        {
+          "title": "AI가 코드를 바꾸자 AMD의 비용 대비 성능이 GB300 공개 구현의 2.09배",
+          "summary": "GPT-Ada가 최적화한 MI355X가 Kimi K3.1 Pro에서 사용자당 초당 571토큰 조건으로 기록한 총소유비용 대비 성능이다. 비교 대상은 기존에 공개된 최고 GB300 NVL72 구현으로, 양쪽을 같은 방식으로 최적화했을 때의 격차는 알 수 없다.",
+          "date": "2026-12-21",
+          "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada",
+          "source": "SemiAnalysis · InferenceX 사전 공개 시험"
+        },
+        {
+          "date": "2026-12-21",
+          "title": "기존 GB300도 최적화하면 신형 칩과의 비용 경쟁이 가능하다",
+          "summary": "Kimi K3.1 Pro에서 GPT-Ada로 최적화한 GB300 NVL72는 사용자당 초당 500토큰 조건에서 공개된 최고 Vera Rubin NVL72 구현보다 총비용 대비 성능이 2.10배였다. 같은 기술이 다른 칩으로 옮기기 쉽게 만들면서 기존 장비의 교체 시점도 늦출 수 있다.",
+          "url": "https://inferencex.semianalysis.com/news",
+          "source": "SemiAnalysis · InferenceX 사전 공개 시험"
+        },
+        {
+          "title": "새 칩으로 옮긴 AI 연산 코드, 28시간 만에 이론 성능의 97% 도달",
+          "summary": "오픈AI와 에치드는 학습 데이터에 없던 칩의 설계 문서를 바탕으로 Kimi K3의 특정 연산 코드를 최적화했다. 새로운 칩으로 코드를 옮기는 부담이 줄어들 가능성을 보였다. 97%는 연산·메모리 한계로 추산한 단일 커널의 성능 상한 기준이다.",
+          "date": "2026-12-18",
+          "url": "https://openai.com/index/faster-inference-with-etched/",
+          "source": "OpenAI · Etched"
+        },
+        {
+          "title": "AWS, GPU 구성 선택에 출력 토큰당 비용 상한 도입",
+          "summary": "세이지메이커에서 지연 시간과 처리량, 비용 한도를 지정해 조건에 맞는 GPU 구성을 찾을 수 있다. 소형 Qwen3-0.6B에 입력 128·출력 64토큰, 동시 요청 8건을 적용한 예시에서는 출력 100만 토큰당 0.30~0.33달러였다. 대형 모델의 일반 요금과는 차이가 있다.",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "source": "AWS Machine Learning Blog"
+        }
+      ]
+    },
     {
       "id": "2026-W51",
       "period": "2026-12-11 ~ 2026-12-18",
@@ -1635,7 +1755,7 @@
     "note": "OpenDART quarterly API update; see coverage report."
   },
   "creditComparison": {
-    "as_of": "2026-11-23",
+    "as_of": "2026-12-23",
     "series": [
       {
         "id": "orcl",
@@ -1653,8 +1773,8 @@
     "note": "최근 40일 공개 테이프의 실제 5년 CDS 관측값을 동일 bp 축으로 비교. 거래 없는 날은 공란."
   },
   "rampTokenomics": {
-    "as_of": "2026-12-11",
-    "latestWeek": "2026-12-11",
+    "as_of": "2026-12-18",
+    "latestWeek": "2026-12-18",
     "windowMonths": 6,
     "volume": {
       "source": "https://ramp.com/data/ai-index?detail=maker&metric=token-volume&mode=volume",
@@ -1667,226 +1787,226 @@
       ],
       "makerWeeks": [
         {
-          "date": "2026-06-19",
-          "values": [
-            25.0403,
-            13.096,
-            0.0005
-          ]
-        },
-        {
           "date": "2026-06-26",
           "values": [
-            25.6733,
-            12.7387,
+            25.6338,
+            12.7137,
             0.0005
           ]
         },
         {
           "date": "2026-07-03",
           "values": [
-            27.2061,
-            12.3241,
+            27.1737,
+            12.3016,
             0.0006
           ]
         },
         {
           "date": "2026-07-10",
           "values": [
-            33.3551,
-            15.3704,
-            0.0636
+            33.3164,
+            15.3428,
+            0.0637
           ]
         },
         {
           "date": "2026-07-17",
           "values": [
-            33.0203,
-            19.6901,
+            32.9706,
+            19.6547,
             0.1986
           ]
         },
         {
           "date": "2026-07-24",
           "values": [
-            34.0034,
-            20.2785,
-            0.2644
+            33.8944,
+            20.2446,
+            0.2641
           ]
         },
         {
           "date": "2026-07-31",
           "values": [
-            41.1995,
-            20.7714,
-            0.314
+            41.1694,
+            20.7357,
+            0.3133
           ]
         },
         {
           "date": "2026-08-07",
           "values": [
-            43.0813,
-            23.7243,
-            0.4187
+            43.0437,
+            23.6858,
+            0.4179
           ]
         },
         {
           "date": "2026-08-14",
           "values": [
-            44.2875,
-            24.9749,
-            0.6464
+            44.2403,
+            24.9789,
+            0.6465
           ]
         },
         {
           "date": "2026-08-21",
           "values": [
-            45.6562,
-            25.5837,
-            0.9815
+            45.6214,
+            25.5415,
+            0.9805
           ]
         },
         {
           "date": "2026-08-28",
           "values": [
-            46.1411,
-            29.4583,
-            1.1617
+            45.9227,
+            29.4086,
+            1.1614
           ]
         },
         {
           "date": "2026-09-04",
           "values": [
-            47.7008,
-            31.4046,
-            1.2382
+            47.5891,
+            31.3575,
+            1.2355
           ]
         },
         {
           "date": "2026-09-11",
           "values": [
-            44.0283,
-            30.4726,
-            1.0279
+            43.9899,
+            30.4178,
+            1.0276
           ]
         },
         {
           "date": "2026-09-18",
           "values": [
-            48.7529,
-            36.0209,
-            1.1756
+            48.7183,
+            35.9504,
+            1.175
           ]
         },
         {
           "date": "2026-09-25",
           "values": [
-            50.3319,
-            38.446,
-            1.2769
+            50.2905,
+            38.389,
+            1.2774
           ]
         },
         {
           "date": "2026-10-02",
           "values": [
-            56.9019,
-            40.0672,
-            1.2484
+            56.3313,
+            39.9896,
+            1.2481
           ]
         },
         {
           "date": "2026-10-09",
           "values": [
-            61.1796,
-            42.4081,
-            1.271
+            61.1548,
+            42.3167,
+            1.2692
           ]
         },
         {
           "date": "2026-10-16",
           "values": [
-            64.3156,
-            42.779,
-            1.3866
+            64.2437,
+            42.6854,
+            1.3811
           ]
         },
         {
           "date": "2026-10-23",
           "values": [
-            69.1692,
-            44.2193,
-            1.6827
+            69.1085,
+            44.1114,
+            1.6774
           ]
         },
         {
           "date": "2026-10-30",
           "values": [
-            75.2078,
-            49.7857,
-            1.858
+            75.1447,
+            49.6698,
+            1.8545
           ]
         },
         {
           "date": "2026-11-06",
           "values": [
-            77.6918,
-            53.4356,
-            1.946
+            77.6458,
+            53.3172,
+            1.9419
           ]
         },
         {
           "date": "2026-11-13",
           "values": [
-            85.5392,
-            56.3207,
-            2.0448
+            83.3226,
+            56.2183,
+            2.039
           ]
         },
         {
           "date": "2026-11-20",
           "values": [
-            89.5043,
-            58.4965,
-            2.1508
+            89.4174,
+            58.5156,
+            2.1467
           ]
         },
         {
           "date": "2026-11-27",
           "values": [
-            80.1137,
-            55.5471,
-            1.7633
+            80.0423,
+            55.5665,
+            1.7612
           ]
         },
         {
           "date": "2026-12-04",
           "values": [
-            96.0044,
-            57.6332,
-            2.2347
+            95.9272,
+            57.6719,
+            2.2322
           ]
         },
         {
           "date": "2026-12-11",
           "values": [
             100,
-            60.0927,
-            2.2605
+            60.1529,
+            2.3231
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "values": [
+            92.7015,
+            70.5252,
+            1.6526
           ]
         }
       ],
-      "momVolumePct": 13.3,
-      "momSpendPct": 12.2,
+      "momVolumePct": 10.4,
+      "momSpendPct": 0.6,
       "makerShares": {
-        "date": "2026-12-11",
+        "date": "2026-12-18",
         "values": [
-          60.6,
-          36.4,
-          1.4
+          55.3,
+          42.1,
+          1
         ],
-        "priorDate": "2026-11-13",
+        "priorDate": "2026-11-20",
         "priorValues": [
-          58.7,
+          59,
           38.6,
           1.4
         ],
@@ -7981,27 +8101,27 @@
         {
           "date": "2026-11-13",
           "values": [
-            0.4288,
-            0.3457,
-            0.4837
+            0.4356,
+            0.3452,
+            0.4967
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-14",
           "values": [
-            0.4382,
-            0.3613,
-            0.4874
+            0.4441,
+            0.3608,
+            0.4984
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-15",
           "values": [
-            0.4517,
-            0.3851,
-            0.4936
+            0.4547,
+            0.3846,
+            0.4993
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8009,71 +8129,71 @@
           "date": "2026-11-16",
           "values": [
             0.4569,
-            0.3901,
-            0.4987
+            0.3895,
+            0.4991
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-17",
           "values": [
-            0.4582,
-            0.3928,
-            0.4991
+            0.4583,
+            0.3921,
+            0.4997
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-18",
           "values": [
-            0.4573,
-            0.3937,
-            0.4974
+            0.4574,
+            0.393,
+            0.4981
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-19",
           "values": [
-            0.4548,
-            0.3896,
-            0.4964
+            0.4549,
+            0.3889,
+            0.497
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-20",
           "values": [
-            0.4497,
-            0.3809,
-            0.4948
+            0.4498,
+            0.3802,
+            0.4955
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-21",
           "values": [
-            0.4417,
-            0.3614,
-            0.4948
+            0.4418,
+            0.3608,
+            0.4955
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-22",
           "values": [
-            0.432,
-            0.3383,
-            0.4944
+            0.4321,
+            0.3377,
+            0.4951
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-23",
           "values": [
-            0.4281,
-            0.3281,
-            0.4947
+            0.4282,
+            0.3275,
+            0.4954
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8081,8 +8201,8 @@
           "date": "2026-11-24",
           "values": [
             0.4248,
-            0.321,
-            0.4939
+            0.3204,
+            0.4946
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8090,17 +8210,17 @@
           "date": "2026-11-25",
           "values": [
             0.4222,
-            0.3184,
-            0.4922
+            0.3178,
+            0.4928
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-26",
           "values": [
-            0.4186,
-            0.3181,
-            0.4875
+            0.4187,
+            0.3176,
+            0.4881
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8108,8 +8228,8 @@
           "date": "2026-11-27",
           "values": [
             0.4178,
-            0.3224,
-            0.4842
+            0.3219,
+            0.4847
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8117,17 +8237,17 @@
           "date": "2026-11-28",
           "values": [
             0.4161,
-            0.3243,
-            0.481
+            0.3238,
+            0.4814
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-11-29",
           "values": [
-            0.4207,
-            0.3329,
-            0.482
+            0.4206,
+            0.3324,
+            0.4823
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8135,17 +8255,17 @@
           "date": "2026-11-30",
           "values": [
             0.4258,
-            0.3416,
-            0.4829
+            0.3411,
+            0.4832
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-01",
           "values": [
-            0.4271,
-            0.3462,
-            0.4802
+            0.427,
+            0.3457,
+            0.4804
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
@@ -8153,118 +8273,181 @@
           "date": "2026-12-02",
           "values": [
             0.4279,
-            0.3508,
-            0.477
+            0.3504,
+            0.4774
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-03",
           "values": [
-            0.4313,
-            0.3555,
-            0.4784
+            0.4314,
+            0.3551,
+            0.4788
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-04",
           "values": [
-            0.4307,
-            0.3535,
-            0.4772
+            0.4309,
+            0.3531,
+            0.4779
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-05",
           "values": [
-            0.4328,
-            0.3578,
-            0.4772
+            0.433,
+            0.3573,
+            0.4779
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-06",
           "values": [
-            0.4323,
-            0.3612,
-            0.4748
+            0.4326,
+            0.3608,
+            0.4757
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-07",
           "values": [
-            0.431,
-            0.3638,
-            0.4719
+            0.4314,
+            0.3634,
+            0.4729
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-08",
           "values": [
-            0.4304,
-            0.3633,
-            0.4713
+            0.4308,
+            0.3629,
+            0.4724
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-09",
           "values": [
-            0.4323,
-            0.3648,
-            0.4729
+            0.4326,
+            0.3644,
+            0.4737
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-10",
           "values": [
-            0.4344,
+            0.4348,
             0.3683,
-            0.4737
+            0.4745
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         },
         {
           "date": "2026-12-11",
           "values": [
-            0.433,
-            0.3635,
+            0.4335,
+            0.3637,
+            0.4757
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-12",
+          "values": [
+            0.4246,
+            0.347,
             0.475
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-13",
+          "values": [
+            0.4153,
+            0.3256,
+            0.4761
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-14",
+          "values": [
+            0.4074,
+            0.3107,
+            0.4757
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-15",
+          "values": [
+            0.4025,
+            0.3007,
+            0.477
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-16",
+          "values": [
+            0.3974,
+            0.2905,
+            0.4782
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-17",
+          "values": [
+            0.393,
+            0.2834,
+            0.4774
+          ],
+          "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
+        },
+        {
+          "date": "2026-12-18",
+          "values": [
+            0.3955,
+            0.2879,
+            0.4775
           ],
           "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price"
         }
       ],
       "latestSummary": {
-        "date": "2026-12-11",
+        "date": "2026-12-18",
         "values": [
-          0.43,
-          0.36,
-          0.47
-        ],
-        "priorDate": "2026-11-13",
-        "priorValues": [
-          0.43,
-          0.35,
+          0.4,
+          0.29,
           0.48
         ],
+        "priorDate": "2026-11-20",
+        "priorValues": [
+          0.45,
+          0.38,
+          0.5
+        ],
         "changePct": [
-          1,
-          5.2,
-          -1.8
+          -12.1,
+          -24.3,
+          -3.6
         ],
         "source": "https://ramp.com/data/ai-index?detail=blended&metric=token-price",
         "precision": "Ramp의 공식 요약표 표기값과 4주 변동률. 상세 표 수치와 반올림 자릿수가 다름."
       },
       "periodDays": 7
     },
-    "verifiedOn": "2026-12-18",
-    "comparisonWeek": "2026-11-13"
+    "verifiedOn": "2026-12-24",
+    "comparisonWeek": "2026-11-20"
   },
   "memoryCycle": {
     "as_of": "2026-12-23",
@@ -9131,14 +9314,16 @@
             "cogs": 8448,
             "days": 91,
             "periodStart": "2026-09-04",
-            "sourceType": "기업 공식 IR 연결 US GAAP (잠정)",
+            "sourceType": "SEC 10-Q / consolidated US GAAP",
             "sourceUrls": [
-              "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter"
+              "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter",
+              "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm"
             ],
             "derivation": "reported single quarter",
             "inventoryYoy": 33.97928092626448,
             "revenueYoy": 366.2684160375284,
-            "dio": 118.41418087121212
+            "dio": 118.41418087121212,
+            "filed": "2026-12-18"
           }
         ],
         "sources": [
@@ -9163,7 +9348,7 @@
             "url": "https://stockanalysis.com/stocks/mu/financials/income-statement/?p=quarterly"
           }
         ],
-        "note": "SEC JSON으로 확인된 분기는 원문 기준 갱신. 기존 자료와 차이 및 출처를 행별 보존. 미확보 구간은 공란.",
+        "note": "2026년 12월 3일 종료 분기는 12월 18일 제출한 10-Q와 대조했습니다. 직전 분기는 14주, 이번 분기는 13주입니다. 미확보 구간은 공란입니다.",
         "group": "메모리",
         "region": "US"
       },
@@ -9930,9 +10115,9 @@
             "date": "2026-06-30",
             "fiscalYear": 2026,
             "quarter": 2,
-            "inventory": 17985706.0,
-            "revenue": 79318746.0,
-            "cogs": 13327390.0,
+            "inventory": 17985706,
+            "revenue": 79318746,
+            "cogs": 13327390,
             "days": 91,
             "dio": 122.80718475260346,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -9941,11 +10126,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 17985706.0,
-              "quarterRevenue": 79318746.0,
-              "quarterCogs": 13327390.0,
-              "ytdRevenue": 131895033.0,
-              "ytdCogs": 24224263.0,
+              "inventory": 17985706,
+              "quarterRevenue": 79318746,
+              "quarterCogs": 13327390,
+              "ytdRevenue": 131895033,
+              "ytdCogs": 24224263,
               "receipt": "20260814003509"
             },
             "previousValues": {
@@ -9962,9 +10147,9 @@
             "date": "2026-09-30",
             "fiscalYear": 2026,
             "quarter": 3,
-            "inventory": 19355772.0,
-            "revenue": 104615483.0,
-            "cogs": 14962547.0,
+            "inventory": 19355772,
+            "revenue": 104615483,
+            "cogs": 14962547,
             "days": 92,
             "dio": 119.01256009421391,
             "sourceType": "OpenDART consolidated JSON (official)",
@@ -9973,11 +10158,11 @@
             ],
             "derivation": "reported single quarter",
             "dartRaw": {
-              "inventory": 19355772.0,
-              "quarterRevenue": 104615483.0,
-              "quarterCogs": 14962547.0,
-              "ytdRevenue": 236510516.0,
-              "ytdCogs": 39186810.0,
+              "inventory": 19355772,
+              "quarterRevenue": 104615483,
+              "quarterCogs": 14962547,
+              "ytdRevenue": 236510516,
+              "ytdCogs": 39186810,
               "receipt": "20261116001715"
             },
             "previousValues": {
@@ -24473,20 +24658,30 @@
     }
   },
   "policyWatch": {
-    "as_of": "2026-12-18",
-    "windowStart": "2026-11-18",
-    "windowEnd": "2026-12-18",
+    "as_of": "2026-12-24",
+    "windowStart": "2026-11-24",
+    "windowEnd": "2026-12-24",
     "latestUpdate": {
-      "date": "2026-12-18",
-      "periodStart": "2026-12-11",
-      "periodEnd": "2026-12-18",
-      "title": "AI 실수요 증가와 차입 비용 부담의 동시 확대",
-      "summary": "연준 내부는 추가 긴축 폭에 이견을 보인다. Micron 매출 기록과 Ramp 사용량 증가에도 CoreWeave 공개 CDS 1297.4bp, B200 임대료 하락은 수익화·금융 리스크를 따로 점검할 필요를 보여준다. 12/10 CoreWeave 과거 20.5bp는 원본 개정 1185.1bp로 정정.",
-      "watch": "AI 설비투자와 물가, 차입 비용, B200 임대료, Micron 가이던스 및 공급망 재고 갭.",
-      "source": "Reuters · 12/17",
-      "url": "https://www.reuters.com/markets/us/feds-hammack-says-a-few-more-rate-hikes-needed-2026-12-17/"
+      "date": "2026-12-24",
+      "periodStart": "2026-12-18",
+      "periodEnd": "2026-12-24",
+      "title": "토큰 사용량은 10.4% 늘었지만 지출은 0.6% 증가에 그쳤습니다",
+      "summary": "Ramp의 12월 18일 종료 주간을 4주 전과 비교하면, 전체 지출을 토큰 수로 나눈 평균 단가는 약 8.9% 떨어졌습니다. VIX는 하락했지만 미국 물가 발표 이후 시장에서는 1월 추가 금리 인상 전망이 나왔습니다. 이번 주 새 연준 인사 발언은 원문으로 확인하지 못했습니다.",
+      "watch": "GPU 한 대가 처리하는 토큰 수가 늘면 기존 장비로도 수요 증가를 소화할 수 있습니다. B300 임대료와 가동률, 차입 비용을 함께 보세요. CoreWeave의 12월 22일 5년물 CDS는 한 건만 거래됐습니다.",
+      "source": "Reuters · 12/23",
+      "url": "https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23/"
     },
     "updates": [
+      {
+        "date": "2026-12-24",
+        "periodStart": "2026-12-18",
+        "periodEnd": "2026-12-24",
+        "title": "토큰 사용량은 10.4% 늘었지만 지출은 0.6% 증가에 그쳤습니다",
+        "summary": "Ramp의 12월 18일 종료 주간을 4주 전과 비교하면, 전체 지출을 토큰 수로 나눈 평균 단가는 약 8.9% 떨어졌습니다. VIX는 하락했지만 미국 물가 발표 이후 시장에서는 1월 추가 금리 인상 전망이 나왔습니다. 이번 주 새 연준 인사 발언은 원문으로 확인하지 못했습니다.",
+        "watch": "GPU 한 대가 처리하는 토큰 수가 늘면 기존 장비로도 수요 증가를 소화할 수 있습니다. B300 임대료와 가동률, 차입 비용을 함께 보세요. CoreWeave의 12월 22일 5년물 CDS는 한 건만 거래됐습니다.",
+        "source": "Reuters · 12/23",
+        "url": "https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23/"
+      },
       {
         "date": "2026-12-18",
         "periodStart": "2026-12-11",
@@ -24539,6 +24734,30 @@
       }
     ],
     "entries": [
+      {
+        "id": "2026-12-23-schamotta",
+        "name": "칼 샤모타",
+        "role": "Corpay 수석 시장전략가",
+        "title": "물가 발표로 1월 인상 가능성 확대",
+        "summary": "미국 물가가 1월 금리 인상 전망을 강화했으며 6월 추가 인상 가능성도 있다고 봤다.",
+        "source": "Reuters · 12/23",
+        "url": "https://www.reuters.com/world/africa/dollar-steadies-near-21-month-high-us-inflation-test-looms-2026-12-23/",
+        "group": "월가",
+        "date": "2026-12-23",
+        "stance": "매파"
+      },
+      {
+        "id": "2026-12-23-coltman",
+        "name": "스티븐 콜트먼",
+        "role": "21Shares 거시경제 책임자",
+        "title": "1월 추가 긴축 가능성에 주목",
+        "summary": "물가 지표가 연준의 추가 긴축 전망을 뒷받침한다는 평가다. 시장 전망이며 정책 결정은 아직 남아 있다.",
+        "source": "WSJ · 12/23",
+        "url": "https://www.wsj.com/economy/trade/treasurys-steady-european-bond-yields-mostly-higher-ahead-of-u-s-data-367be91a",
+        "group": "월가",
+        "date": "2026-12-23",
+        "stance": "매파"
+      },
       {
         "id": "2026-12-17-hammack",
         "date": "2026-12-17",
@@ -24682,54 +24901,6 @@
         "summary": "12월 인상 이후 물가가 둔화돼 1월과 3월에는 동결할 것으로 전망했다. 인하를 지지한다는 뜻은 아니다. 기관 공개 전망.",
         "source": "ABN AMRO · 공식 리서치",
         "url": "https://www.abnamro.com/research/en/our-research/fomc-preview-decembers-hike-should-be-the-last"
-      },
-      {
-        "id": "2026-11-23-williams",
-        "date": "2026-11-23",
-        "name": "존 윌리엄스",
-        "role": "뉴욕 연은 총재",
-        "group": "연준",
-        "stance": "매파",
-        "title": "인플레이션이 여전히 높아 추가 긴축 가능",
-        "summary": "물가가 목표를 웃돌아 추가 금리 인상 가능성을 시사했다. 향후 인상 속도는 새 경제지표에 따라 결정한다는 입장이다.",
-        "source": "Reuters · 11/23",
-        "url": "https://www.reuters.com/business/fed-has-work-do-lower-inflation-williams-says-2026-11-23/"
-      },
-      {
-        "id": "2026-11-22-ackman",
-        "date": "2026-11-22",
-        "name": "빌 애크먼",
-        "role": "Pershing Square 창업자",
-        "group": "월가",
-        "stance": "비둘기파",
-        "title": "추가 금리 인상은 경기침체 위험을 키울 수 있다",
-        "summary": "이미 신용 여건이 긴축된 상황에서 2% 물가목표를 달성하려고 금리를 더 올리면 침체를 초래할 수 있다고 경고했다. 3% 물가목표가 현실적이라는 견해도 제시했다.",
-        "source": "Fortune · 11/24 보도",
-        "url": "https://fortune.com/2026/11/24/bill-ackman-recession-inflation-federal-reserve-target/"
-      },
-      {
-        "id": "2026-11-20-cook",
-        "date": "2026-11-20",
-        "name": "리사 쿡",
-        "role": "연준 이사",
-        "group": "연준",
-        "stance": "매파",
-        "title": "물가 안정에 필요한 긴축 강도가 부족",
-        "summary": "노동시장이 대체로 균형에 가까워졌다고 평가하며 물가 안정에 더 무게를 뒀다. 9월 인상을 지지했고 추가 제약적인 정책이 필요하다는 견해를 밝혔다.",
-        "source": "Federal Reserve · 공식 연설",
-        "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm"
-      },
-      {
-        "id": "2026-11-18-waller",
-        "date": "2026-11-18",
-        "name": "크리스토퍼 월러",
-        "role": "연준 이사",
-        "group": "연준",
-        "stance": "매파",
-        "title": "12월 50bp 인상 또는 더 빠른 인상 경로 고려",
-        "summary": "12월 인상 폭을 50bp로 확대하거나 2027년 인상 속도를 높인다는 신호를 주는 방안을 선호한다고 전해졌다.",
-        "source": "CREFC · 11/24 정리",
-        "url": "https://www.crefc.org/cre/content/News/Items/Research_and_Data/2026/Economy_the_Fed_and_Rates_11_24_26.aspx"
       }
     ],
     "method": "최근 30일(기준일 포함 경계일 표기) 내 확인된 공개 발언 및 기관 전망을 한국어로 요약. 매파·비둘기파는 사람의 고정 성향이 아니라 해당 발언의 정책 방향. 인상 지지·예상은 매파, 추가 긴축 반대·완화 강조는 비둘기파, 인상 속도 신중론·양면 위험 점검은 중립·신중. 전망은 정책 지지와 구별. 날짜는 원 발언/공개 날짜(현지 기준), 보도 날짜는 출처에 별도 표시. 직접 인용 아님. 주간 업데이트는 최신순이며 해당 주 신규 발언에 (Update) 표시."

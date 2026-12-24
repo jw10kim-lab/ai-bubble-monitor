@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "unit": "USD million",
+  "checked": "2026-12-24",
+  "source": "YipitData · Enterprise Cloud Panel",
+  "url": "https://www.yipitdata.com/aws-reinvent-2026",
+  "throughMonth": "2026-10",
+  "method": "월별 누적 막대의 높이를 금액 축과 대조해 읽은 뒤 달력 분기별로 합산했습니다. 기업 표본은 시장 전체를 대표하지 않으며 표본 구성도 달라질 수 있습니다. 작은 색상 구간은 오차가 큽니다.",
+  "quarters": [
+    {
+      "quarter": "2025-Q4",
+      "total": 10.6,
+      "aws": 10.3,
+      "microsoft": null,
+      "google": null,
+      "estimated": true
+    },
+    {
+      "quarter": "2026-Q1",
+      "total": 29.9,
+      "aws": 27.2,
+      "microsoft": null,
+      "google": null,
+      "estimated": true
+    },
+    {
+      "quarter": "2026-Q2",
+      "total": 86.1,
+      "aws": 73.6,
+      "microsoft": 0.8,
+      "google": 11.7,
+      "estimated": true
+    },
+    {
+      "quarter": "2026-Q3",
+      "total": 169.2,
+      "aws": 138.7,
+      "microsoft": 2.9,
+      "google": 27.6,
+      "estimated": true
+    }
+  ]
+}

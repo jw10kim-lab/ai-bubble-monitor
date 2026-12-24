@@ -406,6 +406,42 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
  #csp .csp-cards article{grid-template-columns:1fr;grid-template-rows:auto}
  #csp .section-index{width:33px;height:33px;font-size:20px;vertical-align:3px}
 }
+
+/* Quarterly observations are separate from company disclosures. */
+#yipit{margin-top:25px;padding-top:22px;border-top:2px dotted #999;scroll-margin-top:12px}
+#yipit .yp-heading,#yipit .yp-keys,#yipit .yp-keys span{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#yipit .yp-heading{justify-content:space-between;align-items:baseline}
+#yipit .yp-heading h3{font-size:clamp(24px,2.4vw,31px);--mark:var(--yellow)}
+#yipit .yp-intro,#yipit .yp-readout{font-size:15px;margin:10px 0 14px}
+#yipit .yp-readout{padding:10px 14px;border-left:4px solid var(--ink);background:linear-gradient(95deg,var(--sky),white);font-variant-numeric:tabular-nums}
+#yipit .yp-panels{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:14px}
+#yipit .panel{padding:16px;display:flex;flex-direction:column;justify-content:flex-start}
+#yipit .panel h4{margin:0 0 7px;font:400 24px/1.28 var(--hand)}
+#yipit .yp-keys{font-size:13px;line-height:1.5;min-height:24px}
+#yipit .yp-keys span{gap:6px}
+#yipit .yp-key{display:inline-block;width:18px;height:12px;background:var(--sky);border:1.5px solid var(--ink);border-radius:2px}
+#yipit .yp-net{background:var(--sky);border-bottom:3px solid var(--ink)}
+#yipit .yp-rate{border:0;height:2px;width:24px;background:var(--ink);position:relative}
+#yipit .yp-rate:before{content:"";display:block;position:absolute;top:-5px;left:6px;width:9px;height:9px;background:var(--yellow);border:2px solid var(--ink);border-radius:50%}
+#yipit .yp-plot{margin:auto 0;overflow-x:auto;padding:6px 0}
+#yipit svg{width:100%;min-width:385px;display:block;height:auto}
+#yipit .yp-overflow{overflow:auto;max-width:100%}
+#yipit .yp-overflow table{min-width:690px;width:100%;display:table;font-size:14px}
+#yipit .yp-overflow thead{display:table-header-group;position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+#yipit .yp-overflow tbody{display:table-row-group}
+#yipit .yp-overflow tr{display:table-row}
+#yipit .yp-overflow td,#yipit .yp-overflow th{display:table-cell;width:auto;max-width:none;text-align:right;font:400 14px/1.5 var(--body);color:var(--ink);white-space:nowrap;padding:9px 10px;border-bottom:1px dashed #aaa;font-variant-numeric:tabular-nums}
+#yipit .yp-overflow :is(td,th):first-child{text-align:left}
+#yipit .yp-overflow th,#yipit .yp-overflow td:nth-child(2){font-weight:700}
+#yipit .yp-overflow td:first-child,#yipit .yp-overflow th:first-child{position:sticky;left:0;background:#fff;border-right:1px solid var(--border)}
+#yipit .yp-overflow th:first-child{background:#f7f7f7}
+#yipit .yp-overflow tr:first-child td:nth-child(2){background:var(--yellow)}
+#yipit .yp-foot{padding-top:11px;font-size:13px}
+#yipit .yp-panels .meta{margin-top:6px}
+#yipit .yp-mobile{display:none}
+@media(max-width:1010px){#yipit .yp-panels{grid-template-columns:1fr}#yipit .yp-plot svg{max-width:670px;margin:auto}}
+@media(max-width:740px){#yipit .yp-mobile{display:block}#yipit .panel{padding:12px}#yipit .yp-readout,#yipit .yp-intro{font-size:14px}#yipit .yp-keys{gap:4px 12px}#yipit svg{min-width:315px}}
+
 </style></head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header>
@@ -466,8 +502,9 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
   </div>
 <div class="overview" aria-label="핵심 관측 지표"><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M6 9Q5 6 9 6l19 1q3 0 3 3l-1 21-24-1zM12 3v6m6-6v6m6-6v6M10 15l2 2 4-5m3 4h7M10 23l2 2 4-5m3 4h6"/></svg>시장 지표 확보</div><div class="value" id="coverage">—</div><div class="meta">관측치가 있는 지표 / 전체 지표</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 11l15-7 15 7v15l-15 7-15-8Z M3 11l15 7 15-7M18 18v15M10 8l15 7v7l3-2v-7L14 6M7 22l6 3"/></svg>공급망 최신 분기</div><div class="value" id="inventory-coverage">—</div><div class="meta" id="inventory-period">재고 사이클 좌표 확보 기업</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 12L18 3l15 9-30 .5ZM7 16l-.5 9m4-9v9m5-9v9m4-9v9m5-9-.4 9m4-9 .5 9M5 28l26-.5M2 32h32M18 8v.4"/></svg>SOFR − IORB</div><div class="value" id="spread">—</div><div class="meta">달러를 하루 빌릴 때의 금리 차이</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M4 4l-1 26 30 1M7 24l6-8 6 5L31 7m-9 2 9-2 .5 10"/></svg>VIX</div><div class="value" id="vix">—</div><div class="meta">S&P 500의 30일 예상 변동성</div></div></div>
 <section id="metrics"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>01</span><h2>핵심 시장 지표</h2><p class="muted" id="chartperiod">관측 기간 및 출처는 지표별로 표시합니다.</p></div></div><div id="filters" class="filters"></div><div id="cards" class="metrics"></div><div id="creditcomparison"></div><div id="ramptokenomics"></div></section>
-<section id="csp" aria-labelledby="csp-title"><span id="bedrock" aria-hidden="true"></span><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>02</span><h2 id="csp-title">글로벌 CSP 3사 AI 실수요 성장</h2><p class="muted">고객 지출·플랫폼 매출과 토큰 사용량을 비교합니다. 아래에서 회사별 발표 이력을 볼 수 있습니다.</p></div><div id="csp-period"></div></div>
+<section id="csp" aria-labelledby="csp-title"><span id="bedrock" aria-hidden="true"></span><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>02</span><h2 id="csp-title">글로벌 CSP 3사 AI 실수요 성장</h2><p class="muted">고객 지출·플랫폼 매출과 토큰 사용량을 비교합니다. <a href="#yipit">YipitData 분기별 고객 지출 보기 ↓</a></p></div><div id="csp-period"></div></div>
 <div id="csp-data">세 회사의 공식 발표 자료를 불러오는 중입니다.</div>
+<div id="yipit"><div id="yp-body">YipitData 분기별 고객 지출 자료를 불러오는 중입니다.</div></div>
 </section>
 <section id="supply"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>03</span><h2>AI 공급망 재고 사이클</h2><p class="muted">22개 기업의 재고·매출 증가율과 재고일수 · 최근 8분기 국면 지도 및 2020년 이후 기업별 추이</p></div></div><div id="memorycycle"></div></section>
 <section id="news"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>04</span><h2>주간 오버나잇 뉴스 브리핑</h2><p class="muted" id="weekperiod"></p></div><select id="weekselect" aria-label="주차 선택"></select></div><p class="muted" id="weekscope"></p><div class="newsgrid" id="newsgrid"></div></section>
@@ -899,7 +936,7 @@ function renderPolicy(){
  const past=updates.filter(x=>x.date!==u?.date);if(past.length){const details=add(root,'details','policy-history');add(details,'summary','','이전 주간 업데이트 '+past.length+'건');for(const v of past){const a=add(details,'article','');add(a,'div','meta',v.date);add(a,'h3','',v.title);add(a,'p','',v.summary);if(v.url)link(a,v.source||'원문',v.url)}}
  add(root,'p','policy-method',cfg.method||'실제 공개 발언 및 기관 전망 요약. 인물의 고정 성향이 아닌 발언별 분류. 투자 권고가 아닙니다.');
 }
-document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.2 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render();if(['#csp','#bedrock','#ramptokenomics'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant',block:'start'})}).catch(e=>{console.error('Dashboard initialization failed',e);const status=document.getElementById('loadstate');document.querySelector('.weekly').prepend(status);status.setAttribute('role','alert');status.textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
+document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};const dashReady=fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.2 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render();if(['#csp','#bedrock','#ramptokenomics'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant',block:'start'})}).catch(e=>{console.error('Dashboard initialization failed',e);const status=document.getElementById('loadstate');document.querySelector('.weekly').prepend(status);status.setAttribute('role','alert');status.textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
 
 
 // Each provider publishes a different series. Keep the source scope and reporting period with every figure.
@@ -1091,8 +1128,115 @@ async function loadCsp(){
   draw();
   root.replaceChildren(content);
 }
-loadCsp().catch(err=>{
+const cspReady=loadCsp().catch(err=>{
   console.error('CSP display failed',err);
   document.getElementById('csp-data').textContent='3사 발표 자료를 표시할 수 없습니다. 새로고침해 주세요.';
 });
+
+// YipitData enterprise panel. All amounts in USD millions. Only complete calendar quarters qualify.
+function panelChanges(doc){
+  const index=q=>Number(q.slice(0,4))*4+Number(q.at(-1));
+  const rows=doc.quarters.slice().sort((a,b)=>index(a.quarter)-index(b.quarter));
+  return rows.map((o,i)=>{
+    if(!/^\d{4}-Q[1-4]$/.test(o.quarter)||!Number.isFinite(o.total)||o.total<0||
+       o.quarter.slice(0,4)+'-'+String(+o.quarter.at(-1)*3).padStart(2,'0')>doc.throughMonth||
+       (i&&rows[i-1].quarter===o.quarter))throw Error('Incomplete or invalid quarter');
+    const prev=rows[i-1],next=i>0&&index(o.quarter)===index(prev.quarter)+1;
+    const net=next?o.total-prev.total:null;
+    return {...o,net,qoq:next&&prev.total>0?net/prev.total*100:null,
+      short:o.quarter.slice(2,4)+'Q'+o.quarter.at(-1)};
+  });
+}
+async function loadPanel(){
+ const root=document.getElementById('yp-body');
+ const res=await fetch('./yipitdata.json',{cache:'no-store'});
+ if(!res.ok)throw Error('Missing panel data');
+ const doc=await res.json(),rows=panelChanges(doc),last=rows.at(-1);
+ const num=(x,d=1,signed=false)=>Number.isFinite(x)?(signed&&x>0?'+':'')+x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+ const pct=v=>Number.isFinite(v)?num(v,1,true)+'%':'—';
+ const dot=d=>d.short+(d.estimated?'*':'');
+ const wrap=document.createDocumentFragment();
+ const title=add(wrap,'div','yp-heading');
+ add(title,'h3','highlight','YipitData · 분기별 고객 지출');
+ link(title,'기업 패널 원문',doc.url);
+ add(wrap,'div','yp-intro','AWS Bedrock, Azure AI Foundry, Google Vertex AI를 이용한 표본 기업의 지출 합계입니다. 위의 회사별 공식 발표와 집계 범위가 다릅니다.');
+ if(rows.some(d=>d.estimated))add(wrap,'div','meta','* 공개 월별 차트로 추정한 금액입니다. 기업별 공식 실적과 구분해 보세요.');
+ const recent=rows.slice(-8),blocks=add(wrap,'div','yp-panels');
+ function plot(dual){
+   const card=add(blocks,'div','panel');
+   add(card,'h4','',dual?'전분기 대비 얼마나 늘었나?':'세 플랫폼에 얼마나 지출했나?');
+   const keys=add(card,'div','yp-keys');
+   function key(cls,str){const s=add(keys,'span','');add(s,'i','yp-key '+cls).setAttribute('aria-hidden','true');add(s,'span','',str)}
+   key(dual?'yp-net':'',dual?'왼쪽 · 순증분 (백만 달러)':'분기 지출액 (백만 달러)');
+   if(dual)key('yp-rate','오른쪽 · QoQ (%)');
+   const host=add(card,'div','yp-plot'),ns='http://www.w3.org/2000/svg';
+   const svg=document.createElementNS(ns,'svg');host.append(svg);
+   const data=dual?recent.filter((d,i)=>i||d.net!==null):recent;
+   if(!data.some(d=>Number.isFinite(dual?d.net:d.total))){host.replaceChildren();add(host,'p','meta','비교 가능한 연속 분기 자료가 없습니다.');return}
+   const W=dual?506:425,H=274,L=48,R=dual?62:18,T=33,B=229;
+   const span=W-L-R,step=span/data.length,x=i=>L+step*(i+.5),width=Math.min(48,step*.48);
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.minWidth=Math.max(dual?345:304,data.length*69)+'px';
+   svg.setAttribute('role','img');svg.setAttribute('aria-label',dual?'왼쪽 축의 막대는 순증분, 오른쪽 축의 실선은 전분기 대비 증가율입니다. 상세값은 아래 표에 있습니다.':'분기 지출 합계입니다. 상세값은 아래 표에 있습니다.');
+   function draw(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!=null)e.textContent=txt;svg.append(e);return e}
+   function label(xx,yy,t,size=14,anchor='middle',bold=false,bg=false){
+     draw('text',{x:xx,y:yy,'text-anchor':anchor,'font-size':size,'font-weight':bold?700:500,fill:ink.black,...bg?{stroke:'#fff','stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'}:{}},t)
+   }
+   const values=data.map(d=>dual?d.net:d.total).filter(Number.isFinite), rates=data.map(d=>d.qoq).filter(Number.isFinite);
+   const negative=Math.min(0,...values,...(dual?rates:[]))<0;
+   const nice=arr=>{const max=Math.max(1,...arr.map(Math.abs)),base=Math.pow(10,Math.floor(Math.log10(max/4)));return Math.ceil(max/4/base)*base};
+   const a=nice(values),r=nice(rates),n=negative?8:4,zero=negative?(B+T)/2:B,scale=(B-T)/n;
+   for(let i=0;i<=n;i++){
+      const y=B-i*scale,idx=i-(negative?4:0);
+      draw('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:idx?'#ccc':ink.black,'stroke-dasharray':idx?'3 4':'none'});
+      label(L-9,y+5,num(idx*a,Number.isInteger(a)?0:1),14,'end');
+      if(dual)label(W-R+8,y+5,num(idx*r,Number.isInteger(r)?0:1)+'%',14,'start');
+   }
+   const points=[];
+   data.forEach((d,i)=>{
+      label(x(i),B+27,dot(d),15,'middle',true);
+      const v=dual?d.net:d.total;
+      if(!Number.isFinite(v)){label(x(i),zero-10,'—');points.push(null);return}
+      const end=zero-v/a*scale;
+      draw('rect',{x:x(i)-width/2,y:Math.min(zero,end),height:Math.max(0.5,Math.abs(end-zero)),width,rx:4,stroke:ink.black,'stroke-width':1.45,fill:ink.sky});
+      const ty=end+(v<0?21:-9),y=zero-(d.qoq||0)/r*scale;
+      const collides=dual&&Number.isFinite(d.qoq)&&Math.abs(ty-y)<39;
+      label(x(i),collides?end+(v<0?-11:21):ty,num(v,1,dual),16,'middle',true,true);
+      points.push(dual&&Number.isFinite(d.qoq)?{x:x(i),y,value:d.qoq,ty:collides?end+(v<0?-11:21):ty}:null);
+   });
+   points.forEach((p,i)=>{
+     const prev=points[i-1];if(!p||!prev)return;
+     draw('line',{x1:prev.x,y1:prev.y,x2:p.x,y2:p.y,stroke:ink.black,'stroke-width':2.6});
+   });
+   points.filter(Boolean).forEach(p=>{
+     draw('circle',{cx:p.x,cy:p.y,r:6.5,stroke:ink.black,'stroke-width':2.2,fill:ink.sun});
+     const y=Math.abs(p.y-14-p.ty)<21?p.y+25:p.y-14;
+     label(p.x,y,pct(p.value),16,'middle',true,true);
+   });
+   add(card,'div','meta',dual?'순증분은 이번 분기 지출에서 전 분기 지출을 뺀 금액입니다.':'막대는 표본 기업의 3사 합산 지출액입니다.');
+ }
+ plot(false);plot(true);
+ const est=rows.some(d=>d.estimated);
+ if(last)add(wrap,'p','yp-readout',dot(last)+' 합계 '+num(last.total)+'백만 달러 · 순증분 '+num(last.net,1,true)+'백만 달러 · QoQ '+pct(last.qoq));
+ add(wrap,'div','meta yp-mobile','표와 그래프가 길면 좌우로 밀어 보세요.');
+ const frame=add(wrap,'div','yp-overflow');frame.tabIndex=0;
+ const table=add(frame,'table','');table.setAttribute('aria-label','분기 지출과 전분기 대비 변화, 단위 백만 달러');
+ const tr=add(add(table,'thead',''),'tr','');
+ for(const t of ['분기','3사 합계','QoQ','순증분','AWS','Microsoft','Google'])add(tr,'th','',t).scope='col';
+ const body=add(table,'tbody','');
+ for(const d of rows.slice().reverse()){
+   const row=add(body,'tr','');
+   for(const v of [dot(d),num(d.total),pct(d.qoq),num(d.net,1,true),num(d.aws),num(d.microsoft),num(d.google)])add(row,'td','',v);
+ }
+ add(wrap,'p','muted yp-foot',(est?'* 그래프와 표의 별표 분기는 차트 판독 추정치입니다. ':'')+'단위는 백만 달러입니다. — 표시는 판독이나 비교가 어려운 값입니다. '+doc.method);
+ add(wrap,'p','muted yp-foot','원자료 '+doc.throughMonth+'까지 · '+doc.checked+' 확인 · 달력 기준으로 세 달이 모두 확인된 분기만 포함합니다. QoQ는 순증분을 직전 분기 지출로 나눈 비율입니다.');
+ root.replaceChildren(wrap);
+}
+const panelReady=loadPanel().catch(err=>{console.warn('Quarterly panel unavailable',err);document.getElementById('yp-body').textContent='기업 표본 지출 자료를 불러오지 못했습니다.'});
+if(location.hash==='#yipit'){
+ let active=true;
+ for(const ev of ['touchstart','wheel','keydown'])window.addEventListener(ev,()=>{active=false},{once:true,passive:true});
+ Promise.allSettled([dashReady,cspReady,panelReady,document.fonts?.ready]).then(()=>requestAnimationFrame(()=>{
+ if(active&&location.hash==='#yipit')document.getElementById('yipit').scrollIntoView({behavior:'instant',block:'start'});
+ }));
+}
 </script></body></html>
