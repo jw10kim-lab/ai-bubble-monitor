@@ -295,81 +295,116 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
 }
 
 
-/* Bedrock uses the same paper, ink and two highlighters as the market cards. */
-#bedrock .sectionhead{align-items:baseline;flex-wrap:wrap;gap:4px 18px}
-#bedrock .br-cards{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:14px}
-#bedrock article{display:flex;flex-direction:column;gap:7px;border-top:5px solid var(--sky)}
-#bedrock .br-spend{border-top-color:var(--yellow)}
-#bedrock .br-main{display:flex;flex-wrap:wrap;gap:15px 28px;align-items:center;margin:5px 0 7px}
-#bedrock .br-val{font-size:clamp(30px,3.1vw,43px);letter-spacing:-.02em;display:inline-block;width:fit-content}
-#bedrock .br-spend .br-val{--mark:var(--yellow);font-size:clamp(36px,3.7vw,52px)}
-#bedrock .br-desc{font-size:15px;line-height:1.45;margin:5px 0 0}
-#bedrock .br-bars{flex:1 1 175px;min-width:0;display:grid;gap:9px}
-#bedrock .br-row{display:grid;gap:6px;grid-template-columns:1fr auto;align-items:center;font-size:12px;line-height:1.2}
-#bedrock .br-row strong{font-variant-numeric:tabular-nums}
-#bedrock .br-stroke{grid-column:1/-1;height:13px;background:var(--sky);border:1.4px solid var(--ink);border-radius:7px 4px 6px 3px / 4px 7px 4px 5px;position:relative}
-#bedrock .br-row+.br-row .br-stroke{background:var(--yellow)}
-#bedrock .br-more{border-right:0;border-radius:5px 0 0 4px}
-#bedrock .br-more:after{content:"";position:absolute;width:9px;height:9px;right:-2px;top:0;border-top:1.8px solid var(--ink);border-right:1.8px solid var(--ink);transform:rotate(45deg)}
-#bedrock article .source{margin-top:auto}
-#bedrock .br-header{margin:23px 0 8px;display:flex;flex-wrap:wrap;gap:7px 20px;align-items:center;justify-content:space-between}
-#bedrock .filters{margin:0;gap:6px}
-#bedrock .filters button{font-size:20px;padding:6px 14px}
-#bedrock table{border-spacing:0;width:100%;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}
-#bedrock th,#bedrock td{padding:11px 12px;vertical-align:middle;border-bottom:1px dashed #bbb}
-#bedrock th{font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);background:#f7f7f7}
-#bedrock td:nth-child(4){font-weight:650}
-#bedrock .br-note{font-size:14px;margin-top:14px;line-height:1.65}
-#bedrock .br-table{max-height:410px;overflow:auto}
-#bedrock thead th{position:sticky;top:0}
+/* CSP disclosures · reuse the paper, ink and marker palette. */
+#csp{position:relative}
+#bedrock{position:absolute;top:0;left:0}
+#csp .sectionhead,.csp-controls,.csp-history-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+#csp .sectionhead{margin-bottom:15px}
+#csp .csp-period,#csp .csp-company{display:inline-flex;align-items:center;gap:10px;max-width:100%;font-size:14px}
+#csp select{max-width:100%;font-size:14px;padding:7px 11px}
+#csp .csp-cards,#csp .csp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#csp .csp-cards article{display:grid;align-content:start;gap:0;border-top:5px solid var(--sky);padding:16px 20px 17px}
+@supports(grid-template-rows:subgrid){
+ #csp .csp-cards{row-gap:0}
+ #csp .csp-cards article{grid-row:span 3;grid-template-rows:subgrid}
+}
+#csp .csp-cards h3{font-size:clamp(24px,2.1vw,29px);line-height:1.25}
+#csp .csp-cards h3 small{display:block;font:500 13px/1.5 var(--body);color:var(--muted);-webkit-text-stroke:0;margin:3px 0 0}
+#csp .csp-field{display:flex;align-items:flex-start;flex-direction:column;min-width:0;margin-top:14px;padding-top:13px;border-top:1px dashed #aaa;gap:6px}
+#csp .csp-label{font-size:15px;font-weight:650;line-height:1.55}
+#csp .csp-value{font-size:clamp(29px,2.9vw,40px);line-height:1.18;letter-spacing:-.02em}
+#csp .csp-spend .highlight{--mark:var(--yellow)}
+#csp .csp-value.csp-long{font-size:clamp(25px,2.35vw,33px)}
+#csp .csp-context{font-size:14px;line-height:1.55}
+#csp .csp-field .source{margin-top:auto}
+#csp .csp-field .meta,#csp .csp-field .source{font-size:13px}
+#csp .csp-missing{font:400 25px/1.35 var(--hand);color:var(--muted)}
+#csp .csp-guide{font-size:14px;line-height:1.65;margin:12px 0 0}
+#csp details{border-bottom:1px dashed #aaa}
+#csp summary{padding:10px 0;font:400 21px/1.3 var(--hand)}
+#csp summary::marker{font-size:.8em}
+#csp .csp-index{margin-bottom:14px}
+#csp .csp-index h4{margin:0 0 9px;font:400 21px/1.3 var(--hand)}
+#csp .csp-index>div{min-width:0;padding:8px 16px 12px}
+#csp .csp-index .meta{font-size:12px}
+#csp .br-bars{flex:1 1 175px;min-width:0;display:grid;gap:9px}
+#csp .br-row{display:grid;gap:6px;grid-template-columns:1fr auto;align-items:center;font-size:12px;line-height:1.2}
+#csp .br-row strong{font-variant-numeric:tabular-nums}
+#csp .br-stroke{grid-column:1/-1;height:13px;background:var(--sky);border:1.4px solid var(--ink);border-radius:7px 4px 6px 3px / 4px 7px 4px 5px;position:relative}
+#csp .br-row+.br-row .br-stroke{background:var(--yellow)}
+#csp .br-more{border-right:0;border-radius:5px 0 0 4px}
+#csp .br-more:after{content:"";position:absolute;width:9px;height:9px;right:-2px;top:0;border-top:1.8px solid var(--ink);border-right:1.8px solid var(--ink);transform:rotate(45deg)}
+
+#csp .csp-history-head{margin:19px 0 9px}
+#csp .csp-controls{gap:6px 20px}
+#csp .filters{margin:0;gap:5px}
+#csp .filters button{font-size:20px;padding:6px 12px}
+#csp .csp-list{max-height:440px;overflow:auto}
+#csp table{border-spacing:0;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+#csp th,#csp td{padding:11px 10px;vertical-align:middle;border-bottom:1px dashed #bbb;line-height:1.5}
+#csp th{font-weight:600;border-bottom:1px solid var(--ink);background:#f7f7f7;position:sticky;top:0}
+#csp th:first-child{width:12%}
+#csp th:nth-child(2){width:17%}
+#csp th:nth-child(3){width:29%}
+#csp th:nth-child(4){width:23%}
+#csp td:first-child,#csp td:nth-child(4){font-weight:650}
+#csp td .meta{display:block;font-weight:400;margin-top:2px}
+#csp .csp-footer{font-size:13px;margin-top:9px}
 @media(max-width:1120px){
  .navlinks{gap:16px}
  .navlinks a{font-size:19px}
- #bedrock .br-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- #bedrock .br-spend{grid-column:1/-1}
- #bedrock .br-spend .br-main{gap:16px 42px}
- #bedrock .br-bars{max-width:425px}
+ #csp .csp-cards{column-gap:10px}
+ #csp .csp-cards article{padding:14px}
 }
 @media(min-width:841px) and (max-width:980px), (min-width:601px) and (max-width:735px){
  .navlinks a span{display:none}
 }
 @media(max-width:840px){
- #bedrock .br-header{margin-top:20px}
- #bedrock table,#bedrock tbody{display:block}
- #bedrock thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #bedrock tr{display:grid;grid-template-columns:1fr auto;gap:5px 10px;border-top:1px dashed #aaa;padding:12px 0}
- #bedrock td{display:block;padding:0;border:0;line-height:1.55;font-size:14px}
- #bedrock td:nth-child(1){font-weight:650}
- #bedrock td:nth-child(2){grid-row:2;grid-column:1;color:var(--muted)}
- #bedrock td:nth-child(3){grid-row:2;grid-column:2;text-align:right;color:var(--muted)}
- #bedrock td:nth-child(4){grid-row:1;grid-column:2;text-align:right}
- #bedrock td:last-child{grid-column:1/-1}
- #bedrock .br-table{max-height:480px}
+ #csp .csp-controls{width:100%}
+ #csp table,#csp tbody{display:block}
+ #csp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #csp tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-top:1px dashed #aaa;padding:12px 2px}
+ #csp td{display:block;min-width:0;padding:0;border:0;line-height:1.5;font-size:14px}
+ #csp td:first-child{grid-area:1/1}
+ #csp td:nth-child(2){grid-area:2/1;color:var(--muted);font-size:13px}
+ #csp td:nth-child(3){grid-area:3/1/4/-1}
+ #csp td:nth-child(4){grid-area:1/2/3/3;text-align:right;max-width:48vw}
+ #csp td:last-child{grid-area:4/1/5/-1}
+ #csp td:last-child .meta{display:inline;margin-right:6px}
+ #csp .csp-list{max-height:500px}
+}
+@media(max-width:760px){
+ #csp .csp-cards,#csp .csp-index{grid-template-columns:1fr;gap:11px}
+ #csp .csp-cards article{grid-row:auto;grid-template-rows:auto auto;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ #csp .csp-cards h3{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 11px}
+ #csp .csp-cards h3 small{margin:0;font-size:12px}
+ #csp .csp-field{margin-top:10px;padding-top:10px;gap:5px}
+ #csp .csp-value{font-size:clamp(25px,6.4vw,32px)}
+ #csp .csp-value.csp-long{font-size:clamp(22px,5.7vw,29px)}
+ #csp .csp-label,#csp .csp-context,#csp .csp-guide{font-size:13px}
+ #csp .csp-field .meta,#csp .csp-field .source{font-size:12px}
+ #csp .section-index{margin-right:7px}
+ #csp .br-bars{max-width:410px}
+ #csp .csp-index>div{padding:4px 10px}
 }
 @media(max-width:600px){
- #bedrock .section-index{margin-right:8px}
- #bedrock .br-cards{gap:10px}
- #bedrock .br-cards article{padding:14px;gap:5px}
- #bedrock .br-cards h3{font-size:21px}
- #bedrock .br-spend .br-main{gap:13px 22px}
- #bedrock .br-val{font-size:29px}
- #bedrock .br-desc{font-size:14px}
- #bedrock .filters button{font-size:18px;padding:6px 10px}
- #bedrock .meta,#bedrock .source{font-size:12px}
- #bedrock .br-table{max-height:620px}
+ #csp .filters button{font-size:18px;padding:6px 9px}
+ #csp .csp-period,#csp .csp-company{font-size:13px}
+ #csp .csp-history-head{gap:6px}
+ #csp .sectionhead{gap:8px}
+ #csp select{padding:6px 8px;font-size:13px}
  .navlinks{gap:9px}
  .navlinks a{font-size:clamp(15px,4.15vw,18px)}
 }
 @media(max-width:500px){
  .navlinks{gap:6px}
- #bedrock .br-bars{flex-basis:100%}
- #bedrock .br-spend .br-val{font-size:36px}
- #bedrock .br-spend .br-main{margin:6px 0 10px}
- #bedrock .br-note{font-size:13px}
+ #csp .sectionhead h2{font-size:clamp(21px,6.3vw,29px)}
+ #csp .csp-cards article{padding:11px 13px;column-gap:12px}
+ #csp .csp-cards h3{font-size:23px}
 }
 @media(max-width:355px){
- #bedrock .br-cards{grid-template-columns:1fr}
- #bedrock .filters button{padding:5px 7px}
+ #csp .csp-cards article{grid-template-columns:1fr;grid-template-rows:auto}
+ #csp .section-index{width:33px;height:33px;font-size:20px;vertical-align:3px}
 }
 </style></head><body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -384,7 +419,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
       AI Bubble Monitor
     </a>
     <nav class="navlinks" aria-label="주요 섹션">
-      <a href="#metrics">시장 지표</a><a href="#bedrock" aria-label="AWS Bedrock 실수요 성장">Bedrock</a><a href="#supply" aria-label="공급망 재고">공급망<span> 재고</span></a><a href="#news" aria-label="주간 브리핑"><span>주간 </span>브리핑</a><a href="#investor" aria-label="월가/연준 발언">월가/연준<span> 발언</span></a><a href="#method" aria-label="데이터 가이드"><span>데이터 </span>가이드</a>
+      <a href="#metrics">시장 지표</a><a href="#csp" aria-label="글로벌 CSP 3사 AI 실수요 성장">CSP 3사</a><a href="#supply" aria-label="공급망 재고">공급망<span> 재고</span></a><a href="#news" aria-label="주간 브리핑"><span>주간 </span>브리핑</a><a href="#investor" aria-label="월가/연준 발언">월가/연준<span> 발언</span></a><a href="#method" aria-label="데이터 가이드"><span>데이터 </span>가이드</a>
     </nav>
   </div>
 </header>
@@ -431,8 +466,8 @@ summary{cursor:pointer;padding:14px 0;font-weight:650}
   </div>
 <div class="overview" aria-label="핵심 관측 지표"><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M6 9Q5 6 9 6l19 1q3 0 3 3l-1 21-24-1zM12 3v6m6-6v6m6-6v6M10 15l2 2 4-5m3 4h7M10 23l2 2 4-5m3 4h6"/></svg>시장 지표 확보</div><div class="value" id="coverage">—</div><div class="meta">관측치가 있는 지표 / 전체 지표</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 11l15-7 15 7v15l-15 7-15-8Z M3 11l15 7 15-7M18 18v15M10 8l15 7v7l3-2v-7L14 6M7 22l6 3"/></svg>공급망 최신 분기</div><div class="value" id="inventory-coverage">—</div><div class="meta" id="inventory-period">재고 사이클 좌표 확보 기업</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M3 12L18 3l15 9-30 .5ZM7 16l-.5 9m4-9v9m5-9v9m4-9v9m5-9-.4 9m4-9 .5 9M5 28l26-.5M2 32h32M18 8v.4"/></svg>SOFR − IORB</div><div class="value" id="spread">—</div><div class="meta">달러를 하루 빌릴 때의 금리 차이</div></div><div class="panel"><div class="meta"><svg class="pen" aria-hidden="true" viewBox="0 0 36 36"><path d="M4 4l-1 26 30 1M7 24l6-8 6 5L31 7m-9 2 9-2 .5 10"/></svg>VIX</div><div class="value" id="vix">—</div><div class="meta">S&P 500의 30일 예상 변동성</div></div></div>
 <section id="metrics"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>01</span><h2>핵심 시장 지표</h2><p class="muted" id="chartperiod">관측 기간 및 출처는 지표별로 표시합니다.</p></div></div><div id="filters" class="filters"></div><div id="cards" class="metrics"></div><div id="creditcomparison"></div><div id="ramptokenomics"></div></section>
-<section id="bedrock" aria-labelledby="br-title"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>02</span><h2 id="br-title">AWS Bedrock 실수요 성장</h2><p class="muted">Amazon이 공개한 고객 지출과 토큰 사용량, 활성 고객 수를 발표별로 확인합니다.</p></div><span id="br-date" class="meta"></span></div>
-<div id="br-data">Bedrock 발표 자료를 불러오는 중입니다.</div>
+<section id="csp" aria-labelledby="csp-title"><span id="bedrock" aria-hidden="true"></span><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>02</span><h2 id="csp-title">글로벌 CSP 3사 AI 실수요 성장</h2><p class="muted">고객 지출·플랫폼 매출과 토큰 사용량을 비교합니다. 아래에서 회사별 발표 이력을 볼 수 있습니다.</p></div><div id="csp-period"></div></div>
+<div id="csp-data">세 회사의 공식 발표 자료를 불러오는 중입니다.</div>
 </section>
 <section id="supply"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>03</span><h2>AI 공급망 재고 사이클</h2><p class="muted">22개 기업의 재고·매출 증가율과 재고일수 · 최근 8분기 국면 지도 및 2020년 이후 기업별 추이</p></div></div><div id="memorycycle"></div></section>
 <section id="news"><div class="sectionhead"><div><span class="section-index" aria-hidden="true"><svg class="pen" viewBox="0 0 44 44"><path d="M24 3C11.5 0 2 12 3 24s11 19 22 17c12-2 18-13 15-25C38 6 27 1 18 5"/></svg>04</span><h2>주간 오버나잇 뉴스 브리핑</h2><p class="muted" id="weekperiod"></p></div><select id="weekselect" aria-label="주차 선택"></select></div><p class="muted" id="weekscope"></p><div class="newsgrid" id="newsgrid"></div></section>
@@ -864,20 +899,28 @@ function renderPolicy(){
  const past=updates.filter(x=>x.date!==u?.date);if(past.length){const details=add(root,'details','policy-history');add(details,'summary','','이전 주간 업데이트 '+past.length+'건');for(const v of past){const a=add(details,'article','');add(a,'div','meta',v.date);add(a,'h3','',v.title);add(a,'p','',v.summary);if(v.url)link(a,v.source||'원문',v.url)}}
  add(root,'p','policy-method',cfg.method||'실제 공개 발언 및 기관 전망 요약. 인물의 고정 성향이 아닌 발언별 분류. 투자 권고가 아닙니다.');
 }
-document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.2 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render();if(['#bedrock','#ramptokenomics'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant',block:'start'})}).catch(e=>{console.error('Dashboard initialization failed',e);const status=document.getElementById('loadstate');document.querySelector('.weekly').prepend(status);status.setAttribute('role','alert');status.textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
+document.getElementById('weekselect').onchange=e=>{selectedWeek=e.target.value;renderWeek()};fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(x=>{if(!Array.isArray(x.metrics)||!x.as_of)throw Error('schema');data=x;document.getElementById('loadstate').textContent='UI 3.2 · '+(data.release?.version||'저장소 데이터 스냅샷')+' · 실제 관측일 별도 표시';render();if(['#csp','#bedrock','#ramptokenomics'].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant',block:'start'})}).catch(e=>{console.error('Dashboard initialization failed',e);const status=document.getElementById('loadstate');document.querySelector('.weekly').prepend(status);status.setAttribute('role','alert');status.textContent='데이터 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
 
 
-// Bedrock observations are event-based. Comparisons have different periods and populations.
-async function loadBedrock(){
-  const target=document.getElementById('br-data');
-  const names={spend:'고객 지출액',tokens:'토큰 처리량',customers:'활성 고객 수'};
+// Each provider publishes a different series. Keep the source scope and reporting period with every figure.
+async function loadCsp(){
+  const root=document.getElementById('csp-data');
+  const providers=[
+    {id:'aws',name:'AWS',platform:'Amazon Bedrock',file:'bedrock.json'},
+    {id:'ms',name:'Microsoft',platform:'Azure · Microsoft Foundry',file:'foundry.json'},
+    {id:'google',name:'Google',platform:'Gemini Enterprise · 자사 모델 API',file:'google-ai.json'}
+  ];
+  const groups={spend:'지출·매출',tokens:'토큰 사용량',customers:'고객 수'};
+  const measure=o=>o.metric==='revenue'?'매출':o.metric==='spend'?'지출':'';
+  const baseText=o=>o.basis?o.basis+' 대비':'';
+  const join=xs=>xs.filter(Boolean).join(' · ');
   const number=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:3});
   const qualify=(s,q)=>({gt:s+' 초과',gte:s+' 이상',lt:s+' 미만',lte:s+' 이하',near:'약 '+s,approx:'약 '+s}[q]||s);
   function normalized(item){
     const {growthPct,multiple,qualifier:q}=item;
     const pct=Number.isFinite(growthPct)?growthPct:Number.isFinite(multiple)?(multiple-1)*100:null;
     const ratio=pct==null?null:(multiple??1+pct/100);
-    const rate=pct==null?'':qualify((pct>0?'+':'')+number(pct)+'%',q);
+    const rate=pct==null?'':(q==='near'||q==='approx')&&pct>0?'약 '+number(pct)+'% 증가':qualify((pct>0?'+':'')+number(pct)+'%',q);
     const times=ratio==null?'':qualify(number(ratio)+'배',q);
     return {...item,pct,ratio,rate,times};
   }
@@ -885,7 +928,7 @@ async function loadBedrock(){
   function indexBars(parent,o){
     if(!(o.ratio>0)||o.qualifier==='lt'||o.qualifier==='lte')return;
     const box=add(parent,'div','br-bars');
-    add(box,'span','meta','고객 지출 지수 · 비교 시점 = 100');
+    add(box,'span','meta',measure(o)+' 지수 · 비교 시점 = 100');
     const base=100, end=base*o.ratio;
     const width=Math.max(base,end);
     for(const [period,v,q] of [[o.basis,base,''],[o.period,end,o.qualifier]]){
@@ -897,83 +940,159 @@ async function loadBedrock(){
       bar.setAttribute('aria-hidden','true');
     }
     box.setAttribute('role','img');
-    box.setAttribute('aria-label','지출 지수 · '+o.basis+' 100 기준, '+o.period+' '+qualify(number(end),o.qualifier));
+    box.setAttribute('aria-label',measure(o)+' 지수 · '+o.basis+' 100 기준, '+o.period+' '+qualify(number(end),o.qualifier));
   }
-  function card(parent,o){
-    const isSpend=o.metric==='spend';
-    const article=add(parent,'article','panel br-'+o.metric);
-    add(article,'h3','',names[o.metric]+(isSpend&&o.rate?' 증가율':''));
-    add(article,'div','meta',[o.period,o.scope].filter(v=>v&&v!=='활성 고객').join(' · '));
-    const main=add(article,'div','br-main'),block=add(main,'div','');
-    const primary=isSpend?(o.rate||o.statement||o.level):(o.level||o.times||o.rate||o.statement);
-    add(block,'div','value br-val highlight',primary);
-    let comparison=o.basis+' 대비';
-    if(o.times&&(isSpend||o.level))comparison+=' '+o.times;
-    else if(o.statement&&!o.rate)comparison=o.basis+' 대비 · 증가율 미공개';
-    add(block,'p','br-desc',comparison);
-    if(isSpend&&o.rate)indexBars(main,o);
-    link(article,o.release.published+' 발표',o.release.url);
-  }
-  function table(parent,items){
-    const bar=add(parent,'div','br-header');
-    add(bar,'h3','','공식 발표 이력');
-    const controls=add(bar,'div','filters');
-    controls.setAttribute('role','group'); controls.setAttribute('aria-label','Bedrock 지표 선택');
-    const scroller=add(parent,'div','br-table');
-    const table=add(scroller,'table','');
-    const tr=add(add(table,'thead',''),'tr','');
-    for(const title of ['관측 시점','대상','비교 기준','변화 및 규모','발표일 · 원문']){
-      add(tr,'th','',title).scope='col';
-    }
-    const tbody=add(table,'tbody','');
-    const note=add(parent,'p','muted br-note');
-    function select(k){
-      for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.key===k));
-      table.setAttribute('aria-label','Bedrock '+names[k]+' 공식 발표 이력');
-      tbody.replaceChildren();
-      for(const o of items.filter(o=>o.metric===k)){
-        const row=add(tbody,'tr','');
-        add(row,'td','',o.period);
-        add(row,'td','',o.scope);
-        add(row,'td','',o.basis+' 대비');
-        const figures=k==='spend'?[o.rate||o.statement||o.level,o.times]:[o.level,o.times||o.rate||o.statement];
-        const cell=add(row,'td','',figures.filter(Boolean).join(' · '));
-        if(!o.rate&&k==='spend')add(cell,'div','meta','증가율 미공개');
-        const last=add(row,'td','');
-        link(last,o.release.published+' · '+o.release.source,o.release.url);
+
+  function read(p,doc){
+    if(doc.schema!==1||!Array.isArray(doc.releases))throw Error('Unknown series format');
+    const items=[];
+    for(const r of doc.releases){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(r.published)||!r.source||!r.url||!r.url.startsWith('https://'))throw Error('Missing source');
+      for(const v of r.observations){
+        const group=measure(v)?'spend':v.metric;
+        if(!Object.hasOwn(groups,group)||!v.period||!v.scope)throw Error('Missing observation type or period');
+        const quarter=r.quarter||(/^\d{4}년 [1-4]분기$/.test(v.period)?v.period:'');
+        const o=normalized({...v,release:r,provider:p,group,quarter});
+        if(!o.rate&&!o.level&&!o.statement)throw Error('Empty observation');
+        items.push(o);
       }
-      scroller.scrollTop=0;
-      note.textContent=k==='spend'?'배수로 발표한 지출액은 (배수 − 1) × 100으로 증가율을 환산했습니다. 발표마다 비교 기간과 고객 범위가 다릅니다.':
-        k==='tokens'?'토큰 처리량에는 전체 고객이 포함됩니다. 포춘 500 기업만의 지출액과는 집계 범위가 달라 토큰 단가를 계산할 수 없습니다.':
-        '활성 고객 수는 해당 시점에 서비스를 이용한 고객 규모입니다. 고객별 사용량이나 지출액은 따로 공개된 수치로 확인합니다.';
     }
-    for(const [k,name] of Object.entries(names)){
-      if(!items.some(o=>o.metric===k))continue;
-      const btn=add(controls,'button','',name);
-      btn.type='button';btn.dataset.key=k;btn.onclick=()=>select(k);
-    }
-    select('spend');
+    return items.sort((a,b)=>b.release.published.localeCompare(a.release.published));
   }
-  try{
-    const response=await fetch('./bedrock.json',{cache:'no-store'});
-    if(!response.ok)throw Error('Bedrock HTTP '+response.status);
-    const {releases}=await response.json();
-    const items=releases.slice().sort((a,b)=>b.published.localeCompare(a.published))
-      .flatMap(r=>r.observations.map(o=>normalized({...o,release:r})));
-    if(!items.some(o=>o.metric==='spend'))throw Error('Bedrock spend unavailable');
-    const content=document.createDocumentFragment(),cards=add(content,'div','br-cards');
-    for(const k of Object.keys(names)){
-      const candidate=items.find(o=>o.metric===k);
-      if(candidate)card(cards,candidate);
-    }
-    table(content,items);
-    target.replaceChildren(content);
-    document.getElementById('br-date').textContent='최근 공식 발표 '+items[0].release.published;
-  }catch(err){
-    console.error('Bedrock observations unavailable',err);
-    target.textContent='Bedrock 발표 자료를 불러오지 못했습니다. ';
-    link(target,'Amazon 실적 발표 보기','https://ir.aboutamazon.com/');
+  function headline(o){
+    if(o.group==='spend')return o.rate||o.statement||o.level;
+    return o.level||o.times||o.rate||o.statement;
   }
+  function label(o){
+    if(o.title)return o.title;
+    if(o.group==='tokens')return '토큰 처리량';
+    if(o.group==='customers')return '고객 수';
+    return (o.metric==='revenue'?'Foundry 매출':'고객 지출액')+(o.rate?' 증가율':'');
+  }
+  function comparison(o){
+    const second=o.group==='spend'?o.times:o.level?(Number.isFinite(o.growthPct)?o.rate:o.times):'';
+    return join([[baseText(o),second].filter(Boolean).join(' '),o.extra]);
+  }
+  function field(article,o,group,failed){
+    const cell=add(article,'div','csp-field csp-'+group);
+    add(cell,'div','csp-label',o?label(o):groups[group]);
+    if(!o){
+      add(cell,'div','csp-missing',failed?'자료 로드 실패':'미공개');
+      add(cell,'p','meta',failed?'새로고침 후 다시 확인해 주세요.':'해당 분기 공식 발표에서 확인한 수치가 없습니다.');
+      return;
+    }
+    const value=headline(o);
+    add(cell,'div','value highlight csp-value'+(value.length>10?' csp-long':''),value);
+    add(cell,'div','csp-context',join([o.period,comparison(o)]));
+    add(cell,'div','meta',o.scope);
+    link(cell,o.release.published+' 발표',o.release.url);
+  }
+  function choice(parent,cls,caption,choices){
+    const host=add(parent,'label',cls,caption);
+    const input=add(host,'select','');
+    for(const [value,name] of choices)add(input,'option','',name).value=value;
+    return input;
+  }
+  const data=await Promise.all(providers.map(async p=>{
+    try{
+      const response=await fetch('./'+p.file,{cache:'no-store'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      return {p,rows:read(p,await response.json())};
+    }catch(err){
+      console.warn('CSP disclosures unavailable',p.name,err);
+      return {p,rows:[],failed:true};
+    }
+  }));
+  const all=data.flatMap(d=>d.rows).sort((a,b)=>b.release.published.localeCompare(a.release.published));
+  if(!all.length){root.textContent='공식 발표 자료를 불러오지 못했습니다. 새로고침해 주세요.';return}
+  // Only offer quarters with a spend or revenue observation for all three companies.
+  const qs=[...new Set(all.map(o=>o.quarter).filter(Boolean))].sort().reverse().filter(q=>
+    data.every(d=>d.rows.some(o=>o.group==='spend'&&o.quarter===q)));
+  const period=choice(document.getElementById('csp-period'),'csp-period','비교 시점',
+    [['','지표별 최신 발표'],...qs.map(q=>[q,q])]);
+  const content=document.createDocumentFragment();
+  const cards=add(content,'div','csp-cards');
+  cards.setAttribute('aria-live','polite');
+  const hint=add(content,'p','muted csp-guide');
+  const bars=add(content,'details','csp-bars');
+  add(bars,'summary','','지출·매출 변화를 지수로 보기');
+  const barGrid=add(bars,'div','csp-index');
+  const header=add(content,'div','csp-history-head');
+  add(header,'h3','','공식 발표 이력');
+  const controls=add(header,'div','csp-controls');
+  const filters=add(controls,'div','filters');
+  filters.setAttribute('role','group');filters.setAttribute('aria-label','발표 지표 선택');
+  const company=choice(controls,'csp-company','회사',[['','3사 전체'],...providers.map(p=>[p.id,p.name])]);
+  const scroller=add(content,'div','csp-list');
+  scroller.tabIndex=0;
+  const table=add(scroller,'table','');
+  const tr=add(add(table,'thead',''),'tr','');
+  for(const column of ['회사','관측 시점','대상 및 기준','발표 수치·환산값','발표일 · 원문'])add(tr,'th','',column).scope='col';
+  const tbody=add(table,'tbody','');
+  const note=add(content,'p','muted csp-footer');
+  let group='spend';
+  const matches=o=>!period.value||period.value===o.quarter;
+  function history(){
+    for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.group===group));
+    table.setAttribute('aria-label',join([period.value,groups[group],'공식 발표 이력']));
+    tbody.replaceChildren();
+    const rows=all.filter(o=>matches(o)&&o.group===group&&(!company.value||company.value===o.provider.id));
+    if(!rows.length){
+      const failed=data.some(d=>d.failed&&company.value===d.p.id);
+      add(add(tbody,'tr',''),'td','',failed?'자료를 불러오지 못했습니다.':'선택한 조건에 해당하는 발표 수치가 없습니다.').colSpan=5;
+    }
+    for(const o of rows){
+      const row=add(tbody,'tr','');
+      const name=add(row,'td','',o.provider.name);
+      if(group==='spend')add(name,'span','meta',measure(o)==='매출'?'플랫폼 매출':'고객 지출');
+      add(row,'td','',o.period);
+      const scope=add(row,'td','',o.scope);
+      if(o.basis)add(scope,'span','meta',baseText(o));
+      const cell=add(row,'td','',headline(o));
+      const other=group==='spend'?(o.times||'증가율 미공개'):o.level?(Number.isFinite(o.growthPct)?o.rate:o.times):'';
+      if(other||o.extra)add(cell,'span','meta',join([other,o.extra]));
+      const src=add(row,'td','');
+      add(src,'span','meta',o.release.published);
+      link(src,o.release.source,o.release.url);
+    }
+    scroller.scrollTop=0;
+    note.textContent=group==='spend'?'증가율은 (발표 배수 − 1) × 100으로 환산했습니다. ‘약’과 ‘초과’는 원문의 근삿값과 하한을 뜻합니다.':
+      group==='tokens'?'분당 처리량은 발표 시점의 속도입니다. 분기·연간 누적 토큰 수와 구분해 보세요.':
+      '활성 고객, 전체 고객, 사용량 기준을 충족한 고객은 집계 범위가 다릅니다.';
+  }
+  for(const [k,name] of Object.entries(groups)){
+    const btn=add(filters,'button','',name);btn.type='button';btn.dataset.group=k;
+    btn.onclick=()=>{group=k;history()};
+  }
+  function draw(){
+    cards.replaceChildren();barGrid.replaceChildren();
+    for(const {p,rows,failed} of data){
+      const article=add(cards,'article','panel');
+      const title=add(article,'h3','',p.name);
+      add(title,'small','',p.platform);
+      const money=rows.find(o=>matches(o)&&o.group==='spend');
+      const tokens=rows.find(o=>matches(o)&&o.group==='tokens');
+      field(article,money,'spend',failed);
+      field(article,tokens,'tokens',failed);
+      const index=add(barGrid,'div','');
+      add(index,'h4','',p.name+' · '+(money?measure(money):'지출·매출'));
+      if(money?.basis&&money.ratio>0&&!['lt','lte'].includes(money.qualifier))indexBars(index,money);
+      else add(index,'div','meta','비교 배수 미공개');
+    }
+    const notes=[period.value?'같은 분기에도 지표마다 집계 대상이 다릅니다.':'카드마다 관측 기간과 집계 대상이 다릅니다.'];
+    if(data[1].rows.find(o=>matches(o)&&o.group==='spend')?.metric==='revenue')
+      notes.push('Microsoft는 고객 지출 증가율을 공개하지 않아 Foundry 매출 증가율을 표시했습니다.');
+    if(data[2].rows.find(o=>matches(o)&&o.group==='tokens')?.scope==='Google 자사 모델 API')
+      notes.push('Google의 분당 수치는 자사 모델 API 전체 기준입니다.');
+    hint.textContent=notes.join(' ');
+    history();
+  }
+  period.onchange=draw;company.onchange=history;
+  draw();
+  root.replaceChildren(content);
 }
-loadBedrock();
+loadCsp().catch(err=>{
+  console.error('CSP display failed',err);
+  document.getElementById('csp-data').textContent='3사 발표 자료를 표시할 수 없습니다. 새로고침해 주세요.';
+});
 </script></body></html>

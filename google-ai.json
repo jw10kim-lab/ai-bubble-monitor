@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "published": "2026-10-28",
+      "source": "Alphabet 3분기 실적",
+      "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+      "quarter": "2026년 3분기",
+      "observations": [
+        {
+          "metric": "spend",
+          "period": "2026년 3분기",
+          "title": "기존 고객군의 지출 증가율",
+          "scope": "2025년 3분기 Gemini Enterprise 이용 고객의 Google 지출",
+          "basis": "전년 동기",
+          "multiple": 4,
+          "qualifier": "gt"
+        },
+        {
+          "metric": "tokens",
+          "period": "2026년 3분기 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 약 320억 개",
+          "basis": "전 분기",
+          "growthPct": 40,
+          "extra": "전년 동기 대비 4배 초과"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 3분기 발표",
+          "scope": "최근 12개월간 Gemini Enterprise에서 1,000억 토큰 이상 사용",
+          "level": "2,600곳 초과"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 3분기 발표",
+          "scope": "최근 12개월간 Gemini Enterprise에서 10조 토큰 이상 사용",
+          "level": "약 75곳"
+        }
+      ]
+    },
+    {
+      "published": "2026-07-22",
+      "source": "Alphabet 2분기 실적",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+      "quarter": "2026년 2분기",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2026년 2분기 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 약 220억 개"
+        }
+      ]
+    },
+    {
+      "published": "2026-06-03",
+      "source": "Alphabet 투자자 설명회",
+      "url": "https://blog.google/alphabet/investor-presentation-june-2026/",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2026년 6월 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 약 190억 개"
+        }
+      ]
+    },
+    {
+      "published": "2026-04-29",
+      "source": "Alphabet 1분기 실적",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q1-2026/",
+      "quarter": "2026년 1분기",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2026년 1분기 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 160억 개 초과"
+        }
+      ]
+    },
+    {
+      "published": "2026-02-04",
+      "source": "Alphabet 4분기 실적",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q4-2025/",
+      "quarter": "2025년 4분기",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2025년 4분기 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 100억 개 초과"
+        }
+      ]
+    },
+    {
+      "published": "2026-01-11",
+      "source": "Google NRF 발표",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/nrf-2026-remarks/",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2025년 12월",
+          "scope": "Vertex AI 소매업 고객 월간 처리량",
+          "level": "90조 개 초과",
+          "basis": "2024년 12월",
+          "extra": "비교 시점 월 8.3조 개"
+        }
+      ]
+    },
+    {
+      "published": "2025-10-29",
+      "source": "Alphabet 3분기 실적",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2025/",
+      "quarter": "2025년 3분기",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2025년 3분기 발표",
+          "scope": "Google 자사 모델 API",
+          "level": "분당 70억 개"
+        }
+      ]
+    }
+  ]
+}

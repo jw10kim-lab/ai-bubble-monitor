@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "published": "2026-10-28",
+      "source": "Microsoft FY27 1분기",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+      "quarter": "2026년 3분기",
+      "observations": [
+        {
+          "metric": "revenue",
+          "period": "2026년 3분기",
+          "scope": "Microsoft Foundry",
+          "basis": "전년 동기",
+          "multiple": 3,
+          "qualifier": "gt"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 3분기",
+          "scope": "Foundry 고객",
+          "level": "12만 곳 초과"
+        }
+      ]
+    },
+    {
+      "published": "2026-07-29",
+      "source": "Microsoft FY26 4분기",
+      "url": "https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q4",
+      "quarter": "2026년 2분기",
+      "observations": [
+        {
+          "metric": "revenue",
+          "period": "2026년 2분기",
+          "scope": "Microsoft Foundry",
+          "basis": "전년 동기",
+          "multiple": 2,
+          "qualifier": "gt"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 2분기",
+          "scope": "Foundry 고객",
+          "level": "10만 곳"
+        },
+        {
+          "metric": "customers",
+          "period": "2026년 2분기",
+          "scope": "연환산 1조 토큰 사용 속도에 도달한 고객 수",
+          "basis": "전년 동기",
+          "multiple": 4
+        }
+      ]
+    },
+    {
+      "published": "2026-04-29",
+      "source": "Microsoft FY26 3분기",
+      "url": "https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q3",
+      "quarter": "2026년 1분기",
+      "observations": [
+        {
+          "metric": "customers",
+          "period": "2026년 1분기",
+          "scope": "연간 1조 토큰 초과 사용이 예상되는 고객",
+          "level": "300곳 초과",
+          "basis": "전 분기",
+          "growthPct": 30
+        }
+      ]
+    },
+    {
+      "published": "2026-01-28",
+      "source": "Microsoft FY26 2분기",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2",
+      "quarter": "2025년 4분기",
+      "observations": [
+        {
+          "metric": "customers",
+          "period": "2025년 4분기",
+          "scope": "분기 지출 100만 달러 이상 고객 수",
+          "growthPct": 80,
+          "qualifier": "near",
+          "basis": "전년 동기"
+        }
+      ]
+    },
+    {
+      "published": "2025-07-30",
+      "source": "Microsoft FY25 연간",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2024.07~2025.06",
+          "scope": "Foundry API 연간 처리량",
+          "level": "500조 개 초과",
+          "basis": "전년",
+          "multiple": 7,
+          "qualifier": "gt"
+        }
+      ]
+    },
+    {
+      "published": "2025-04-30",
+      "source": "Microsoft FY25 3분기",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q3",
+      "quarter": "2025년 1분기",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "2025년 1분기",
+          "scope": "Foundry 분기 처리량",
+          "level": "100조 개 초과",
+          "basis": "전년 동기",
+          "multiple": 5
+        }
+      ]
+    }
+  ]
+}
