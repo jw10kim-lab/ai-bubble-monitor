@@ -1629,9 +1629,9 @@
     }
   ],
   "release": {
-    "version": "BETA 1.4",
+    "version": "BETA 1.3",
     "date": "2026-12-25",
-    "note": "Taiwan MOPS quarterly collection: 5 issuers with successful fetch; inspect coverage."
+    "note": "SEC Company Facts JSON 갱신 · 확인된 분기만 반영"
   },
   "creditComparison": {
     "as_of": "2026-12-23",
@@ -9193,16 +9193,23 @@
             "cogs": 8448,
             "days": 91,
             "periodStart": "2026-09-04",
-            "sourceType": "SEC 10-Q / consolidated US GAAP",
+            "sourceType": "SEC Company Facts JSON / consolidated US GAAP",
             "sourceUrls": [
-              "https://micron.gcs-web.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-first-quarter",
-              "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm"
+              "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/0000723125-26-000044-index.htm"
             ],
-            "derivation": "reported single quarter",
+            "sourceTags": {
+              "inventory": "InventoryNet",
+              "revenue": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "cogs": "CostOfGoodsAndServicesSold"
+            },
+            "derivation": {
+              "revenue": "reported-quarter",
+              "cogs": "reported-quarter"
+            },
+            "filed": "2026-12-18",
             "inventoryYoy": 33.97928092626448,
             "revenueYoy": 366.2684160375284,
-            "dio": 118.41418087121212,
-            "filed": "2026-12-18"
+            "dio": 118.41418087121212
           }
         ],
         "sources": [
@@ -9227,7 +9234,7 @@
             "url": "https://stockanalysis.com/stocks/mu/financials/income-statement/?p=quarterly"
           }
         ],
-        "note": "2026년 12월 3일 종료 분기는 12월 18일 제출한 10-Q와 대조했습니다. 직전 분기는 14주, 이번 분기는 13주입니다. 미확보 구간은 공란입니다.",
+        "note": "SEC JSON으로 확인된 분기는 원문 기준 갱신. 기존 자료와 차이 및 출처를 행별 보존. 미확보 구간은 공란.",
         "group": "메모리",
         "region": "US"
       },
@@ -24175,13 +24182,13 @@
       "lastRunDate": "2026-11-25"
     },
     "secApiReport": {
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-25",
       "companies": [
         {
           "id": "mu",
-          "completeApiQuarters": 31,
+          "completeApiQuarters": 32,
           "first": "2019-02-28",
-          "last": "2026-09-03",
+          "last": "2026-12-03",
           "revisions": [],
           "issues": []
         },
@@ -24228,7 +24235,8 @@
             "2025-10-31 incomplete or inconsistent quarter",
             "2026-01-31 incomplete or inconsistent quarter",
             "2026-04-30 incomplete or inconsistent quarter",
-            "2026-07-31 incomplete or inconsistent quarter"
+            "2026-07-31 incomplete or inconsistent quarter",
+            "2026-10-31 incomplete or inconsistent quarter"
           ]
         },
         {
