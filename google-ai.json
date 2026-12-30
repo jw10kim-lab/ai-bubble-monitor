@@ -27,6 +27,21 @@
       ]
     },
     {
+      "published": "2026-12-05",
+      "source": "Google CEO 발표",
+      "url": "https://x.com/sundarpichai/status/2129009868380279120",
+      "observations": [
+        {
+          "metric": "tokens",
+          "period": "출시 후 약 2주",
+          "title": "Gemini 4 Neon 누적 토큰 처리량",
+          "scope": "Google API · Gemini 4 Neon",
+          "level": "100조 개 초과",
+          "extra": "이전 Google 모델보다 100조 토큰 도달 속도가 50% 빨랐음"
+        }
+      ]
+    },
+    {
       "published": "2026-10-28",
       "source": "Alphabet 3분기 실적",
       "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
